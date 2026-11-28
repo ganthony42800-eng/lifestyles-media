@@ -1,0 +1,67 @@
+{
+ "kind": "fait",
+ "w": 1080,
+ "h": 1920,
+ "duree": 12,
+ "seed": 391,
+ "shape": "sphere",
+ "nodes": 300,
+ "link": 1.15,
+ "camZ": 15.5,
+ "camY": -0.4,
+ "lookY": -0.3,
+ "pill": "ORGANISATION · <b>J. PERS. SOC. PSYCHOL. 1994</b>",
+ "hook": [
+  "Toujours en *retard*",
+  "sur tes _projets_ ?"
+ ],
+ "hookFs": 82,
+ "counter": {
+  "prefix": "",
+  "value": 55.5,
+  "suffix": " j",
+  "dec": 1,
+  "label": "réels pour finir le mémoire…<br>prévu en <b>33,9 jours</b>"
+ },
+ "bigFs": 210,
+ "lblFs": 40,
+ "bullets": [
+  "<b>37 étudiants</b> estiment la fin de leur mémoire",
+  "Même le « pire scénario » (48,6 j) <b>trop court</b>",
+  "Seulement <b>≈ 30 %</b> finissent à la date prévue"
+ ],
+ "cardFs": 37,
+ "nuance": "Le biais touche surtout NOS projets.<br>On prévoit mieux le temps des autres.",
+ "nuaFs": 32,
+ "cta": "Envoie-le à celui qui dit « c'est l'affaire de 5 minutes »",
+ "ctaFs": 36,
+ "source": "Buehler, Griffin & Ross · JPSP · 1994",
+ "srcFs": 26,
+ "sigW": 360,
+ "t": {
+  "hookOut": null,
+  "big": 1.3,
+  "bigOut": 5.6,
+  "card": 5.9,
+  "cardOut": null,
+  "nua": 8.3,
+  "cta": 9.6,
+  "hook": -1.2,
+  "pill": -1
+ },
+ "pos": {
+  "pill": 210,
+  "hook": 300,
+  "big": 640,
+  "lbl": 960,
+  "card": 640,
+  "nua": 1180,
+  "cta": 1350,
+  "src": 1460,
+  "sig": 1500
+ },
+ "formAdv": 2.0,
+ "edge0": 0.35,
+ "tilt": 0.35,
+ "accent": "#3EE0FF"
+}

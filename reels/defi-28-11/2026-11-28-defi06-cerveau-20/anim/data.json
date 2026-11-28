@@ -1,0 +1,67 @@
+{
+ "kind": "fait",
+ "w": 1080,
+ "h": 1920,
+ "duree": 12,
+ "seed": 335,
+ "shape": "helice",
+ "nodes": 300,
+ "link": 1.15,
+ "camZ": 15.5,
+ "camY": -0.4,
+ "lookY": -0.3,
+ "pill": "SCIENCE · <b>PNAS 2002</b>",
+ "hook": [
+  "*2* % de ton poids…",
+  "_20_ % de ton énergie"
+ ],
+ "hookFs": 82,
+ "counter": {
+  "prefix": "",
+  "value": 20,
+  "suffix": " %",
+  "dec": 0,
+  "label": "de l'énergie du corps au repos<br>consommée par <b>le cerveau</b>"
+ },
+ "bigFs": 250,
+ "lblFs": 40,
+ "bullets": [
+  "Le cerveau = <b>≈ 2 %</b> du poids du corps",
+  "Il brûle <b>≈ 20 %</b> de l'énergie au repos",
+  "Surtout pour faire <b>communiquer</b> ses neurones"
+ ],
+ "cardFs": 37,
+ "nuance": "Réfléchir fort ne fait pas maigrir pour autant :<br>la dépense varie très peu d'une tâche à l'autre.",
+ "nuaFs": 32,
+ "cta": "Envoie-le à celui qui dit « j'ai pas faim, je réfléchis »",
+ "ctaFs": 36,
+ "source": "Raichle & Gusnard · PNAS · 2002",
+ "srcFs": 26,
+ "sigW": 360,
+ "t": {
+  "hookOut": null,
+  "big": 1.3,
+  "bigOut": 5.6,
+  "card": 5.9,
+  "cardOut": null,
+  "nua": 8.3,
+  "cta": 9.6,
+  "hook": -1.2,
+  "pill": -1
+ },
+ "pos": {
+  "pill": 210,
+  "hook": 300,
+  "big": 640,
+  "lbl": 960,
+  "card": 640,
+  "nua": 1180,
+  "cta": 1350,
+  "src": 1460,
+  "sig": 1500
+ },
+ "formAdv": 2.0,
+ "edge0": 0.35,
+ "tilt": 0.35,
+ "accent": "#FF5FD2"
+}

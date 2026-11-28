@@ -1,0 +1,67 @@
+{
+ "kind": "fait",
+ "w": 1080,
+ "h": 1920,
+ "duree": 12,
+ "seed": 398,
+ "shape": "tore",
+ "nodes": 300,
+ "link": 1.15,
+ "camZ": 15.5,
+ "camY": -0.4,
+ "lookY": -0.3,
+ "pill": "FORCE MENTALE · <b>HARVARD 2014</b>",
+ "hook": [
+  "Ne dis *pas*",
+  "« _calme-toi_ »"
+ ],
+ "hookFs": 82,
+ "counter": {
+  "prefix": "",
+  "value": 3,
+  "suffix": " défis",
+  "dec": 0,
+  "label": "chant, discours, maths :<br>dire <b>« je suis excité »</b> a mieux marché"
+ },
+ "bigFs": 165,
+ "lblFs": 40,
+ "bullets": [
+  "Stress = cœur qui bat <b>vite</b> (comme l'excitation)",
+  "Se calmer d'un coup : <b>difficile</b>",
+  "Le renommer « excitation » : <b>meilleures performances</b>"
+ ],
+ "cardFs": 37,
+ "nuance": "Expériences de laboratoire, effets modérés.<br>Ça ne remplace pas la préparation.",
+ "nuaFs": 32,
+ "cta": "Envoie-le à celui qui a un oral demain",
+ "ctaFs": 36,
+ "source": "Brooks · J. Exp. Psychol. Gen. · 2014",
+ "srcFs": 26,
+ "sigW": 360,
+ "t": {
+  "hookOut": null,
+  "big": 1.3,
+  "bigOut": 5.6,
+  "card": 5.9,
+  "cardOut": null,
+  "nua": 8.3,
+  "cta": 9.6,
+  "hook": -1.2,
+  "pill": -1
+ },
+ "pos": {
+  "pill": 210,
+  "hook": 300,
+  "big": 640,
+  "lbl": 960,
+  "card": 640,
+  "nua": 1180,
+  "cta": 1350,
+  "src": 1460,
+  "sig": 1500
+ },
+ "formAdv": 2.0,
+ "edge0": 0.35,
+ "tilt": 0.35,
+ "accent": "#2BE38F"
+}
