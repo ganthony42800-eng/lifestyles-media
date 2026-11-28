@@ -1,0 +1,67 @@
+{
+ "kind": "fait",
+ "w": 1080,
+ "h": 1920,
+ "duree": 12,
+ "seed": 356,
+ "shape": "helice",
+ "nodes": 300,
+ "link": 1.15,
+ "camZ": 15.5,
+ "camY": -0.4,
+ "lookY": -0.3,
+ "pill": "FORCE MENTALE · <b>UCLA 2007</b>",
+ "hook": [
+  "*Nomme-la*",
+  "pour la _calmer_"
+ ],
+ "hookFs": 82,
+ "counter": {
+  "prefix": "",
+  "value": 30,
+  "suffix": "",
+  "dec": 0,
+  "label": "participants passés à l'IRM<br>face à des <b>visages en colère ou effrayés</b>"
+ },
+ "bigFs": 250,
+ "lblFs": 40,
+ "bullets": [
+  "Mettre <b>un mot</b> sur l'émotion",
+  "<b>Moins</b> d'activité dans l'amygdale (alarme)",
+  "<b>Plus</b> dans le cortex préfrontal (contrôle)"
+ ],
+ "cardFs": 37,
+ "nuance": "Petite étude d'imagerie, effet en laboratoire.<br>Un outil simple, pas une thérapie.",
+ "nuaFs": 32,
+ "cta": "Envoie-le à celui qui garde tout pour lui",
+ "ctaFs": 36,
+ "source": "Lieberman et al. · Psychological Science · 2007",
+ "srcFs": 26,
+ "sigW": 360,
+ "t": {
+  "hookOut": null,
+  "big": 1.3,
+  "bigOut": 5.6,
+  "card": 5.9,
+  "cardOut": null,
+  "nua": 8.3,
+  "cta": 9.6,
+  "hook": -1.2,
+  "pill": -1
+ },
+ "pos": {
+  "pill": 210,
+  "hook": 300,
+  "big": 640,
+  "lbl": 960,
+  "card": 640,
+  "nua": 1180,
+  "cta": 1350,
+  "src": 1460,
+  "sig": 1500
+ },
+ "formAdv": 2.0,
+ "edge0": 0.35,
+ "tilt": 0.35,
+ "accent": "#2BE38F"
+}

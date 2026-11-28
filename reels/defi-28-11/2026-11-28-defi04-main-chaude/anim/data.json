@@ -1,0 +1,67 @@
+{
+ "kind": "fait",
+ "w": 1080,
+ "h": 1920,
+ "duree": 12,
+ "seed": 321,
+ "shape": "tore",
+ "nodes": 300,
+ "link": 1.15,
+ "camZ": 15.5,
+ "camY": -0.4,
+ "lookY": -0.3,
+ "pill": "BASKET · <b>ECONOMETRICA 2018</b>",
+ "hook": [
+  "La *main* *chaude*",
+  "au basket : _illusion_ ?"
+ ],
+ "hookFs": 82,
+ "counter": {
+  "prefix": "",
+  "value": 33,
+  "suffix": " ans",
+  "dec": 0,
+  "label": "pour découvrir que l'étude<br>« c'est une illusion » <b>se trompait</b>"
+ },
+ "bigFs": 210,
+ "lblFs": 40,
+ "bullets": [
+  "1985 : « la main chaude <b>n'existe pas</b> »",
+  "2018 : un <b>biais de calcul</b> dans l'analyse",
+  "Corrigé : l'effet <b>réapparaît</b> dans les mêmes données"
+ ],
+ "cardFs": 37,
+ "nuance": "L'effet existe mais reste modeste.<br>Pas une raison de forcer tous les tirs.",
+ "nuaFs": 32,
+ "cta": "Envoie-le à ton coéquipier qui ne rate plus rien",
+ "ctaFs": 36,
+ "source": "Miller & Sanjurjo · Econometrica · 2018",
+ "srcFs": 26,
+ "sigW": 360,
+ "t": {
+  "hookOut": null,
+  "big": 1.3,
+  "bigOut": 5.6,
+  "card": 5.9,
+  "cardOut": null,
+  "nua": 8.3,
+  "cta": 9.6,
+  "hook": -1.2,
+  "pill": -1
+ },
+ "pos": {
+  "pill": 210,
+  "hook": 300,
+  "big": 640,
+  "lbl": 960,
+  "card": 640,
+  "nua": 1180,
+  "cta": 1350,
+  "src": 1460,
+  "sig": 1500
+ },
+ "formAdv": 2.0,
+ "edge0": 0.35,
+ "tilt": 0.35,
+ "accent": "#FF8A3D"
+}
