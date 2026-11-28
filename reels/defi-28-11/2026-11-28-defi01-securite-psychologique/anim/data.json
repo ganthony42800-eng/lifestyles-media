@@ -1,0 +1,67 @@
+{
+ "kind": "fait",
+ "w": 1080,
+ "h": 1920,
+ "duree": 12,
+ "seed": 300,
+ "shape": "tore",
+ "nodes": 300,
+ "link": 1.15,
+ "camZ": 15.5,
+ "camY": -0.4,
+ "lookY": -0.3,
+ "pill": "LEADERSHIP · <b>GOOGLE 2015</b>",
+ "hook": [
+  "Ta *meilleure* équipe",
+  "n'a pas les _meilleurs_"
+ ],
+ "hookFs": 82,
+ "counter": {
+  "prefix": "",
+  "value": 180,
+  "suffix": "",
+  "dec": 0,
+  "label": "équipes étudiées par Google<br>pour trouver <b>ce qui fait gagner</b>"
+ },
+ "bigFs": 250,
+ "lblFs": 40,
+ "bullets": [
+  "N° 1 : la <b>sécurité psychologique</b>",
+  "Oser dire « je ne sais pas » <b>sans risque</b>",
+  "Avant la fiabilité, la structure, le sens"
+ ],
+ "cardFs": 37,
+ "nuance": "Étude interne d'entreprise, pas un essai contrôlé.<br>Mais le constat est repris par la recherche.",
+ "nuaFs": 32,
+ "cta": "Envoie-le à ton manager",
+ "ctaFs": 36,
+ "source": "Google re:Work · Projet Aristotle · 2015",
+ "srcFs": 26,
+ "sigW": 360,
+ "t": {
+  "hookOut": null,
+  "big": 1.3,
+  "bigOut": 5.6,
+  "card": 5.9,
+  "cardOut": null,
+  "nua": 8.3,
+  "cta": 9.6,
+  "hook": -1.2,
+  "pill": -1
+ },
+ "pos": {
+  "pill": 210,
+  "hook": 300,
+  "big": 640,
+  "lbl": 960,
+  "card": 640,
+  "nua": 1180,
+  "cta": 1350,
+  "src": 1460,
+  "sig": 1500
+ },
+ "formAdv": 2.0,
+ "edge0": 0.35,
+ "tilt": 0.35,
+ "accent": "#A98BFF"
+}
