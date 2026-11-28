@@ -1,0 +1,148 @@
+/* ép. 24 — les moustiques te préfèrent à ton voisin ? (VRAI) — personnages et moustiques en particules, nuit tropicale.
+   Accroche : deux personnes côte à côte, l'essaim choisit celle de gauche → tampon VRAI
+   → protocole : avant-bras + bas en nylon (maille), 8 volontaires, 6 h/jour, 3 ans
+   → olfactomètre : deux tubes, sujet 33 (≈ 100) contre sujet 19 (≈ 1)
+   → gros plan peau : sébum doré, bactéries vertes, panache d'odeur magenta qu'un moustique remonte
+   → nuance : un aimant le reste (personnes, essaim toujours à gauche), on ne sait pas encore si l'alimentation y change quelque chose → ép. 25. */
+S.background=new THREE.Color('#04060B');
+const LD=nrm([0.4,0.9,0.7]);
+function shade(n,base){const d=Math.max(0,n[0]*LD[0]+n[1]*LD[1]+n[2]*LD[2]);const k=0.30+0.80*d;return [base[0]*k,base[1]*k,base[2]*k];}
+const NOFF=[0,-99,0];
+
+/* ---------- décor : étoiles + sol + feuillage ---------- */
+const NST=2500;const ST=dyn(NST,2.0);{const R=mulberry32(2401);for(let i=0;i<NST;i++){const th=R()*TAU,ph=Math.acos(R()*0.9);const rr=30;
+  ST.p.set([Math.cos(th)*Math.sin(ph)*rr,Math.cos(ph)*rr*0.7+2,-Math.abs(Math.sin(th)*Math.sin(ph)*rr)-6],i*3);const k=0.05+0.12*R()**3;ST.c.set([k*0.8,k*0.9,k*1.1],i*3);}upd(ST);}
+const NGR=9000;const GR=dyn(NGR,2.6);const GRU=[];{const R=mulberry32(2402);for(let i=0;i<NGR;i++)GRU.push([(R()*2-1)*9,-9+R()*12,R(),R()]);}
+const NLF=6000;const LF=dyn(NLF,3.0);const LFU=[];{const R=mulberry32(2403);for(let i=0;i<NLF;i++){const b=Math.floor(R()*9);LFU.push([b,R()*2-1,R()*2-1,R()*2-1,R()]);}}
+const LFB=[];{const R=mulberry32(2404);for(let b=0;b<9;b++)LFB.push([(b<5?-1:1)*(2.6+R()*2.5),1.2+R()*2.4,-2.5-R()*3,0.9+R()*0.8]);}
+
+/* ---------- personnage (buste + jambes) ---------- */
+const PEL=[[0,1.62,0,0.105,0.13,0.115,1500],[0,1.46,0,0.05,0.06,0.05,250],[0,1.17,0,0.21,0.30,0.12,3200],
+ [0.27,1.13,0,0.055,0.20,0.055,500],[-0.27,1.13,0,0.055,0.20,0.055,500],[0.29,0.78,0.04,0.045,0.18,0.045,420],[-0.29,0.78,0.04,0.045,0.18,0.045,420],
+ [0.10,0.48,0,0.075,0.40,0.075,700],[-0.10,0.48,0,0.075,0.40,0.075,700]];
+const PU=[];{const R=mulberry32(2405);for(const e of PEL)for(let i=0;i<e[6];i++){const th=Math.acos(2*R()-1),ph=R()*TAU;PU.push([e,th,ph,R()]);}}
+const NPP=PU.length;
+function mkP(){return dyn(NPP,1.3);}
+function buildPerson(D,P){const {pos,col,glow}=P;const g=glow==null?1:glow;let n=0;
+  for(const [e,th,ph2,q] of PU){const x=Math.cos(th),y=Math.sin(th)*Math.cos(ph2),z=Math.sin(th)*Math.sin(ph2);
+    const nn=nrm([x/e[3],y/e[4],z/e[5]]);const br=0.012*Math.sin(P.t*1.6+(P.seed||0));
+    const p=[pos[0]+e[0]+x*e[3],pos[1]+e[1]+y*e[4]+(e[1]>1.0?br:0),pos[2]+e[2]+z*e[5]];
+    const rim=Math.pow(1-Math.abs(nn[2]),3)*0.5;
+    const c=shade(nn,col);D.p.set(p,n*3);D.c.set(sc([c[0]+rim*col[0],c[1]+rim*col[1],c[2]+rim*col[2]],g*0.55),n*3);n++;}
+  upd(D);}
+const PA=mkP(),PB=mkP();
+const COLA=[1.0,0.62,0.55],COLB=[0.55,0.66,0.85];
+const PAp=[-0.68,0,0],PBp=[0.68,0,0];
+
+/* ---------- moustiques ---------- */
+const NMQ=110,MQP=26;const MQ=dyn(NMQ*MQP,1.5);
+const MQU=[];{const R=mulberry32(2406);for(let i=0;i<NMQ;i++)MQU.push([R(),R(),R(),R(),R(),R()]);}
+function drawMq(i,p,yaw,s,k,t){const o=i*MQP;const cy=Math.cos(yaw),sy=Math.sin(yaw);
+  const L=(lx,ly,lz)=>[p[0]+(lx*cy-lz*sy)*s,p[1]+ly*s,p[2]+(lx*sy+lz*cy)*s];
+  for(let j=0;j<12;j++){const u=j/11;const lx=mix(0.035,-0.05,u);const w=u<0.3?0.012:0.007;
+    MQ.p.set(L(lx,(j%2?w:-w)*0.6,0),(o+j)*3);const c=u<0.12?[1.0,0.45,0.35]:[1.0,0.80,0.50];MQ.c.set(sc(c,k*1.3),(o+j)*3);MQ.z[o+j]=2.4;}
+  const fl=Math.sin(t*47+i*1.7);
+  for(let w=0;w<2;w++)for(let j=0;j<7;j++){const idx=o+12+w*7+j;const u=j/6;const sgn=w?1:-1;
+    const lz=sgn*(0.012+0.045*u),ly=0.012+0.03*u*fl,lx=0.012-0.02*u+0.008*Math.sin(u*3.1);
+    MQ.p.set(L(lx,ly,lz),idx*3);const kk=k*0.55*(1-0.4*u);MQ.c.set([kk*0.5,kk*0.85,kk*1.1],idx*3);MQ.z[idx]=1.8;}}
+function hideMq(i){for(let j=0;j<MQP;j++)MQ.p.set(NOFF,(i*MQP+j)*3);}
+
+/* ---------- panache d'odeur, maille du bas, tubes, peau ---------- */
+const NPL=1600;const PL=dyn(NPL,2.0);const PLU=[];{const R=mulberry32(2407);for(let i=0;i<NPL;i++)PLU.push([R(),R(),R(),R()]);}
+const NARM=5200;const ARM=dyn(NARM,1.4);const ARU=[];{const R=mulberry32(2408);for(let i=0;i<NARM;i++)ARU.push([R(),R(),R()]);}
+const NTB=2600;const TB=dyn(NTB,1.5);const TBU=[];{const R=mulberry32(2409);for(let i=0;i<NTB;i++)TBU.push([R(),R(),R()]);}
+const NSK=11000;const SK=dyn(NSK,1.6);const SKU=[];{const R=mulberry32(2410);for(let i=0;i<NSK;i++)SKU.push([(R()*2-1)*2.2,(R()*2-1)*1.6,R()]);}
+const NDR=30,NBA=26;const DRU=[],BAU=[];{const R=mulberry32(2411);for(let i=0;i<NDR;i++)DRU.push([(R()*2-1)*1.5,(R()*2-1)*1.0,0.05+R()*0.06]);for(let i=0;i<NBA;i++)BAU.push([(R()*2-1)*1.5,(R()*2-1)*1.0,R()*TAU,R()]);}
+const NSB=2400;const SB=dyn(NSB,1.8);
+
+/* ---------- caméra (plans coupés) ---------- */
+const SHOTS=[
+ [0,4.4,[0.0,1.35,5.0,0.0,1.1,0],[0.0,1.3,4.5,0.0,1.05,0]],
+ [4.4,9.0,[0.3,0.55,1.55,0.0,0.0,0],[-0.1,0.45,1.35,0.0,0.0,0]],
+ [9.0,13.4,[0.0,0.9,3.3,0.0,0.85,0],[0.0,0.9,3.0,0.0,0.85,0]],
+ [13.4,18.0,[0.0,1.25,1.55,0.0,0.25,0],[0.15,1.05,1.35,0.0,0.3,0]],
+ [18.0,21.25,[0.5,1.4,5.0,-0.1,1.1,0],[0.2,1.35,4.6,-0.1,1.05,0]],
+ [21.25,24.01,[0.2,1.35,4.6,-0.1,1.05,0],[0.0,1.8,6.2,0.0,1.5,0]]];
+function camAt(t){const s=SHOTS.find(q=>t>=q[0]&&t<q[1])||SHOTS[SHOTS.length-1];const k=sm(lin(t,s[0],s[1]))*0.85+lin(t,s[0],s[1])*0.15;
+  const v=s[2].map((x,i)=>mix(x,s[3][i],k));cam.position.set(v[0],v[1],v[2]);cam.lookAt(v[3],v[4],v[5]);cam.updateMatrixWorld();}
+
+/* essaim autour de A (choix progressif) */
+function swarm(t,t0,t1,n,s,dim){
+  for(let i=0;i<NMQ;i++){if(i>=n){hideMq(i);continue;}const [a,b,c,d,e,f]=MQU[i];
+    const st=[mix(-2.2,2.2,a),mix(0.6,2.1,b),mix(-1.2,0.9,c)];
+    const wan=[st[0]+0.25*Math.sin(t*1.3+d*9),st[1]+0.15*Math.sin(t*1.9+e*7),st[2]+0.2*Math.cos(t*1.1+f*5)];
+    const ang=t*(0.9+1.2*e)+d*TAU;const r=0.28+0.30*f;
+    const orb=[PAp[0]+Math.cos(ang)*r,mix(0.85,1.85,b)+0.08*Math.sin(t*3+a*8),PAp[2]+Math.sin(ang)*r*0.8];
+    const k=t0<0?1:eio(lin(t,t0+a*0.9,t1+a*0.9));
+    const p=lerp3(wan,orb,k);drawMq(i,p,ang+Math.PI/2,s,dim*(0.7+0.3*e),t);}
+}
+function plume(t,amp,src,spread){for(let i=0;i<NPL;i++){const [a,b,c,d]=PLU[i];const s=((t*0.22+a)%1);
+  const p=[src[0]+(b-0.5)*spread+0.25*Math.sin(s*5+d*9+t*0.7)*s,src[1]+(c-0.5)*0.9+s*1.2,src[2]+(d-0.5)*0.4+0.3*s];
+  const k=amp*(1-s)*s*4*0.26*(0.6+0.4*d);PL.p.set(p,i*3);PL.c.set([k*1.2,k*0.35,k*0.95],i*3);}upd(PL);}
+
+function stateScene(t){
+  for(const D of [PA,PB,MQ,PL,ARM,TB,SK,SB,LF,GR])D.o.visible=false;
+  ST.o.visible=true;
+  const people=(gA,gB)=>{PA.o.visible=PB.o.visible=true;GR.o.visible=LF.o.visible=true;
+    buildPerson(PA,{pos:PAp,col:COLA,glow:gA,t,seed:1});buildPerson(PB,{pos:PBp,col:COLB,glow:gB,t,seed:2});};
+  if(t<4.4){
+    people(1,1);MQ.o.visible=true;PL.o.visible=true;
+    swarm(t,0.5,2.6,46,4.5,1);plume(t,sm(lin(t,0.6,2.0)),[PAp[0],1.25,0.1],0.5);upd(MQ);
+  } else if(t<9.0){
+    // protocole : avant-bras + bas en nylon porté 6 h
+    ARM.o.visible=true;PL.o.visible=true;
+    const wr=eio(lin(t,4.7,6.0));
+    for(let i=0;i<NARM;i++){const [u,v,q]=ARU[i];const x=mix(-0.75,0.75,u);const rr=mix(0.085,0.065,u)*(1+0.05*Math.sin(v*TAU*2));
+      const a=v*TAU;let p=[x,Math.sin(a)*rr,Math.cos(a)*rr];let col;
+      if(q<0.55){const nn=[0,Math.sin(a),Math.cos(a)];col=sc(shade(nn,[1.0,0.66,0.55]),0.5);}
+      else{// maille : losanges qui glissent sur le bras
+        const sx=mix(-0.75,0.75,u);const reach=mix(-0.8,0.6,wr);if(sx>reach){ARM.p.set(NOFF,i*3);continue;}
+        const g1=Math.abs(((u*40+v*14)%1)-0.5),g2=Math.abs(((u*40-v*14)%1)-0.5);const on=Math.min(g1,g2)<0.08?1:0.15;
+        p=[x,Math.sin(a)*(rr+0.012),Math.cos(a)*(rr+0.012)];const k=0.55*on;col=[k*0.45,k*0.85,k*1.15];}
+      ARM.p.set(p,i*3);ARM.c.set(col,i*3);}upd(ARM);
+    plume(t,0.55*sm(lin(t,6.2,7.2)),[0.0,0.0,0.0],1.2);
+  } else if(t<13.4){
+    // olfactomètre : deux tubes, sujet 33 contre sujet 19
+    TB.o.visible=true;MQ.o.visible=true;
+    for(let i=0;i<NTB;i++){const [u,v,q]=TBU[i];let p;const a=v*TAU;
+      if(q<0.4){p=[-0.55+Math.cos(a)*0.22,0.25+u*1.35,Math.sin(a)*0.22];}
+      else if(q<0.8){p=[0.55+Math.cos(a)*0.22,0.25+u*1.35,Math.sin(a)*0.22];}
+      else{const x=mix(-0.55,0.55,u);p=[x,0.12+Math.cos(a)*0.12,Math.sin(a)*0.12];}
+      const k=0.22+0.08*Math.sin(u*20+t*2);TB.p.set(p,i*3);TB.c.set([k*0.6,k*0.85,k*1.1],i*3);}upd(TB);
+    for(let i=0;i<NMQ;i++){const [a,b,c,d,e,f]=MQU[i];
+      const left=i<100,right=i===100;if(!left&&!right){hideMq(i);continue;}
+      const t0=9.4+(left?(i/100)*2.6:1.8);const k=eio(lin(t,t0,t0+0.9));if(t<t0){hideMq(i);continue;}
+      const cx=left?-0.55:0.55;const hy=0.35+((i*0.618)%1)*1.15;
+      const tgt=[cx+Math.cos(d*TAU+t*2)*0.12*f,hy+0.03*Math.sin(t*4+e*9),Math.sin(d*TAU+t*2)*0.12*f];
+      const start=[0,0.12,0];const p=lerp3(start,tgt,k);drawMq(i,p,d*TAU+t,1.3,left?0.42:1.1,t);}
+    upd(MQ);
+  } else if(t<18.0){
+    // gros plan peau : sébum, bactéries, panache, un moustique remonte la piste
+    SK.o.visible=true;SB.o.visible=true;PL.o.visible=true;MQ.o.visible=true;
+    for(let i=0;i<NSK;i++){const [x,z,q]=SKU[i];const y=0.02*Math.sin(x*9+z*7)+0.015*Math.sin(x*23-z*17);
+      const pore=Math.abs(Math.sin(x*6.0)*Math.sin(z*6.0))<0.04?0.4:1;const k=0.30*pore*(0.8+0.2*q);
+      SK.p.set([x,y,z],i*3);SK.c.set([k*1.0,k*0.62,k*0.52],i*3);}upd(SK);
+    let n=0;const R=mulberry32(77);
+    for(const [x,z,r] of DRU){for(let j=0;j<50;j++){const th=Math.acos(2*R()-1),ph=R()*TAU;const gl=0.5+0.5*Math.sin(t*2+x*5);
+      SB.p.set([x+Math.sin(th)*Math.cos(ph)*r,0.03+Math.abs(Math.cos(th))*r*0.6,z+Math.sin(th)*Math.sin(ph)*r],n*3);const k=0.35*(0.7+0.3*gl);SB.c.set([k*1.2,k*0.85,k*0.25],n*3);n++;}}
+    for(const [x,z,a0,q] of BAU){const a=a0+0.4*Math.sin(t*1.5+q*7);const xx=x+0.05*Math.sin(t*0.8+q*5),zz=z+0.05*Math.cos(t*0.7+q*3);
+      for(let j=0;j<34;j++){const u=(j%17)/16-0.5;const side=j<17?1:-1;const rr=0.018*Math.sqrt(1-4*u*u+0.001);
+        SB.p.set([xx+Math.cos(a)*u*0.12-Math.sin(a)*rr*side,0.035,zz+Math.sin(a)*u*0.12+Math.cos(a)*rr*side],n*3);const k=0.32;SB.c.set([k*0.45,k*1.1,k*0.4],n*3);n++;}}
+    for(;n<NSB;n++)SB.p.set(NOFF,n*3);upd(SB);
+    plume(t,sm(lin(t,13.7,14.6)),[0.0,0.05,0.0],1.6);
+    for(let i=1;i<NMQ;i++)hideMq(i);
+    const md=eio(lin(t,14.6,17.6));const mp=[0.55*Math.sin(md*5)*(1-md)+0.0,mix(1.25,0.22,md),0.25*(1-md)];
+    drawMq(0,mp,1.2+0.5*Math.sin(t*2),7.0,1.3,t);upd(MQ);
+  } else {
+    // nuance : un aimant le reste
+    const end=t>=21.25?mix(1,0.6,sm(lin(t,21.25,22))):1;
+    people(end,end*0.9);MQ.o.visible=true;PL.o.visible=true;
+    swarm(t,-1,0,46,4.5,end);plume(t,0.8*end,[PAp[0],1.25,0.1],0.5);upd(MQ);
+  }
+  if(GR.o.visible){for(let i=0;i<NGR;i++){const [x,z,q,w]=GRU[i];const k=0.06*(0.55+0.45*q)*(0.85+0.15*Math.sin(x*1.3+t*1.2+w*6));
+    GR.p.set([x,0.02*Math.sin(x*7+z*5),z],i*3);GR.c.set([k*0.3,k*0.9,k*0.55],i*3);}upd(GR);
+    for(let i=0;i<NLF;i++){const [b,u,v,w,q]=LFU[i];const C=LFB[b];const rr=Math.cbrt(Math.abs(q))*C[3];
+      const p=[C[0]+u*rr+0.05*Math.sin(t*0.9+b),C[1]+v*rr*0.7,C[2]+w*rr*0.6];const k=0.045*(0.6+0.4*Math.sin(q*40+t*0.6));
+      LF.p.set(p,i*3);LF.c.set([k*0.25,k*0.85,k*0.6],i*3);}upd(LF);}
+  bloom.strength=t>=13.4&&t<18?0.6:0.75;
+}

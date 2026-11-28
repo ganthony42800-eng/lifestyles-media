@@ -1,0 +1,13 @@
+/* ---------- textes ---------- */
+const B=[
+ {id:'q1',a:0,z:2.5,y:200,L:[['sb','font-size:60px','Les moustiques te préfèrent…'],['bk','font-size:132px','à ton'],['bk','font-size:132px','<span class="cy">voisin</span>&#8239;?']]},
+ {id:'st',a:2.6,z:4.3,y:250,stamp:1,L:[['','font-size:96px','<span id="stampBox">VRAI</span>']]},
+ {id:'st2',a:3.05,z:4.3,y:430,L:[['sb','font-size:50px','Et on l’a <span class="go">mesuré</span>.']]},
+ {id:'v1',a:4.4,z:9.0,y:170,stg:0.45,L:[['md','font-size:52px','Université Rockefeller&#8239;:'],['bk','font-size:84px','8 volontaires,'],['bk','font-size:84px','un bas en <span class="cy">nylon</span>'],['sb','font-size:50px','sur l’avant-bras, 6&nbsp;h par jour.'],['sb','font-size:50px','Pendant <span class="go">3 ans</span>.']]},
+ {id:'c1',a:9.0,z:13.4,y:170,stg:0.6,L:[['md','font-size:52px','Le plus attirant (sujet 33)&#8239;:'],['bk','font-size:150px','<span class="go">×100</span>'],['sb','font-size:50px','par rapport au moins attirant.']]},
+ {id:'m1',a:13.4,z:18.0,y:170,stg:0.55,L:[['md','font-size:50px','La différence, sur ta peau&#8239;:'],['bk','font-size:84px','des <span class="ma">acides</span>'],['bk','font-size:84px','<span class="ma">carboxyliques</span>'],['sb','font-size:46px','dans le sébum, que tes bactéries'],['sb','font-size:46px','transforment en odeur.']]},
+ {id:'p1',a:18.0,z:21.15,y:170,stg:0.45,L:[['md','font-size:56px','La nuance&#8239;:'],['bk','font-size:84px','aimant un jour,'],['bk','font-size:84px','<span class="go">aimant toujours</span>.'],['sb','font-size:44px','Changer d’alimentation&#8239;? Pas encore testé.']]},
+ {id:'sh',a:19.4,z:21.15,y:720,btn:1,L:[['bd','font-size:36px','<span id="shb">Envoie ça à l’aimant à moustiques de ta bande</span>']]},
+ {id:'en',a:21.25,z:23.85,y:220,L:[['bd','font-size:46px','<span class="cy">Ép.&nbsp;25</span>&#8239;: le sucre'],['bk','font-size:92px','rend les enfants'],['bk','font-size:92px','surexcités&#8239;?']]},
+ {id:'bt',a:21.6,z:23.85,y:590,btn:1,L:[['bd','font-size:50px','<span id="btn">Abonne-toi</span>']]},
+];
