@@ -1,0 +1,67 @@
+{
+ "kind": "fait",
+ "w": 1080,
+ "h": 1920,
+ "duree": 12,
+ "seed": 314,
+ "shape": "sphere",
+ "nodes": 300,
+ "link": 1.15,
+ "camZ": 15.5,
+ "camY": -0.4,
+ "lookY": -0.3,
+ "pill": "MYTHE OU SCIENCE · <b>23 LABOS</b>",
+ "hook": [
+  "La *volonté* est un",
+  "réservoir qui se _vide_ ?"
+ ],
+ "hookFs": 82,
+ "counter": {
+  "prefix": "",
+  "value": 2141,
+  "suffix": "",
+  "dec": 0,
+  "label": "participants dans <b>23 laboratoires</b><br>pour tester l'idée"
+ },
+ "bigFs": 250,
+ "lblFs": 40,
+ "bullets": [
+  "Théorie : la volonté s'<b>épuise</b> comme un muscle",
+  "Test géant : effet <b>proche de zéro</b>",
+  "Verdict : <b>beaucoup moins vrai</b> qu'on le croit"
+ ],
+ "cardFs": 37,
+ "nuance": "Le débat continue sur d'autres tâches.<br>Mais « je n'ai plus de volonté » n'est pas une loi.",
+ "nuaFs": 32,
+ "cta": "Envoie-le à celui qui dit « j'ai plus d'énergie »",
+ "ctaFs": 36,
+ "source": "Hagger et al. · Perspect. Psychol. Sci. · 2016",
+ "srcFs": 26,
+ "sigW": 360,
+ "t": {
+  "hookOut": null,
+  "big": 1.3,
+  "bigOut": 5.6,
+  "card": 5.9,
+  "cardOut": null,
+  "nua": 8.3,
+  "cta": 9.6,
+  "hook": -1.2,
+  "pill": -1
+ },
+ "pos": {
+  "pill": 210,
+  "hook": 300,
+  "big": 640,
+  "lbl": 960,
+  "card": 640,
+  "nua": 1180,
+  "cta": 1350,
+  "src": 1460,
+  "sig": 1500
+ },
+ "formAdv": 2.0,
+ "edge0": 0.35,
+ "tilt": 0.35,
+ "accent": "#2BE38F"
+}
