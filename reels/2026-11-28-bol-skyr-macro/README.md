@@ -1,0 +1,3 @@
+# Bol skyr protéiné · NUTRITION · scène macro 3D
+
+Reel 9:16 1080×1920, 12 s. Remplace la version gabarit fait-anime (defi05, réseau de points abstrait + texte : jugé trop faible). Scène three.js : plan de marbre noir veiné or, bol céramique vert sombre à liseré or, filet puis surface de skyr animée, flocons d'avoine et myrtilles instanciés qui tombent et rebondissent, néons UV/émeraude, cône volumétrique, poussière dorée. Ouverture sur le bol fini (payoff d'abord). Source scène : tools/motion-engine/exemples/2026-11-28-bol-skyr-macro/. Son : nappe originale reprise de defi05. Signature officielle collée telle quelle. 100 % code, zéro dépense.
