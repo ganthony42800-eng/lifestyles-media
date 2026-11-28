@@ -1,0 +1,115 @@
+/* ép. 25 — le sucre rend les enfants surexcités ? (MYTHE, en moyenne) — enfant, bonbons et verres en particules, salle de fête de nuit.
+   Accroche : un enfant qui sautille au-dessus d'un tas de bonbons lumineux → tampon MYTHE
+   → JAMA 1995 : 23 études en arc (fioles), double aveugle
+   → deux verres (sucre blanc / édulcorant bleu), deux enfants qui bougent pareil
+   → mère + enfant sous placebo : la « vision » de la mère (zigzag magenta) quand on lui dit « sucre »
+   → nuance : petit effet pas exclu, sucre à limiter quand même → ép. 26. */
+S.background=new THREE.Color('#05040B');
+const LD=nrm([0.4,0.9,0.7]);
+function shade(n,base){const d=Math.max(0,n[0]*LD[0]+n[1]*LD[1]+n[2]*LD[2]);const k=0.30+0.80*d;return [base[0]*k,base[1]*k,base[2]*k];}
+const NOFF=[0,-99,0];
+
+/* ---------- décor : guirlandes (bokeh) + sol ---------- */
+const NST=2200;const ST=dyn(NST,3.0);const STU=[];{const R=mulberry32(2501);for(let i=0;i<NST;i++)STU.push([(R()*2-1)*14,R()*7-0.5,-4-R()*10,R(),R()]);}
+const NGR=8000;const GR=dyn(NGR,2.4);const GRU=[];{const R=mulberry32(2502);for(let i=0;i<NGR;i++)GRU.push([(R()*2-1)*8,-8+R()*11,R()]);}
+
+/* ---------- personnage (scalable) ---------- */
+const PEL=[[0,1.62,0,0.105,0.13,0.115,1500],[0,1.46,0,0.05,0.06,0.05,250],[0,1.17,0,0.21,0.30,0.12,3200],
+ [0.27,1.13,0,0.055,0.20,0.055,500],[-0.27,1.13,0,0.055,0.20,0.055,500],[0.29,0.78,0.04,0.045,0.18,0.045,420],[-0.29,0.78,0.04,0.045,0.18,0.045,420],
+ [0.10,0.48,0,0.075,0.40,0.075,700],[-0.10,0.48,0,0.075,0.40,0.075,700]];
+const PU=[];{const R=mulberry32(2505);PEL.forEach((e,ei)=>{for(let i=0;i<e[6];i++){const th=Math.acos(2*R()-1),ph=R()*TAU;PU.push([e,th,ph,R(),ei]);}});}
+const NPP=PU.length;
+function mkP(){return dyn(NPP,1.3);}
+/* P: pos, col, glow, t, s (échelle), hop (hauteur de saut), arms (bras levés 0..1), head (tête 1.0 = adulte, enfant plus grosse) */
+function buildPerson(D,P){const {pos,col}=P;const g=P.glow==null?1:P.glow;const s=P.s||1;const hop=P.hop||0;const arms=P.arms||0;const hk=P.head||1;let n=0;
+  for(const [e,th,ph2,q,ei] of PU){const x=Math.cos(th),y=Math.sin(th)*Math.cos(ph2),z=Math.sin(th)*Math.sin(ph2);
+    const nn=nrm([x/e[3],y/e[4],z/e[5]]);const br=0.012*Math.sin(P.t*1.6+(P.seed||0));
+    let ex=e[0],ey=e[1],ez=e[2],rx=e[3],ry=e[4],rz=e[5];
+    if(ei===0){rx*=hk;ry*=hk;rz*=hk;ey+=(hk-1)*0.10;}
+    let lx=x*rx,ly=y*ry;
+    if((ei===5||ei===6)&&arms>0){ey=e[1]+arms*0.62;ex=e[0]*(1+arms*0.45);}
+    const p=[pos[0]+(ex+lx)*s,pos[1]+(ey+ly+(e[1]>1.0?br:0))*s+hop,pos[2]+(ez+z*rz)*s];
+    const rim=Math.pow(1-Math.abs(nn[2]),3)*0.5;
+    const c=shade(nn,col);D.p.set(p,n*3);D.c.set(sc([c[0]+rim*col[0],c[1]+rim*col[1],c[2]+rim*col[2]],g*0.55),n*3);n++;}
+  upd(D);}
+const KA=mkP(),KB=mkP(),MO=mkP();
+const COLK=[1.0,0.70,0.45],COLK2=[0.55,0.78,1.0],COLM=[0.80,0.66,0.95];
+
+/* ---------- bonbons (sphères de particules colorées) ---------- */
+const NCD=60,CDP=40;const CD=dyn(NCD*CDP,1.6);const CDU=[];{const R=mulberry32(2506);for(let i=0;i<NCD;i++){const a=R()*TAU,r=Math.sqrt(R())*0.48;
+  CDU.push([Math.cos(a)*r,0.04+R()*0.18*(1-r),Math.sin(a)*r*0.6,[[1.0,0.35,0.7],[1.0,0.85,0.3],[0.35,0.95,1.0],[0.6,1.0,0.45]][i%4],0.04+R()*0.03,R()]);}}
+const CDS=[];{const R=mulberry32(2507);for(let j=0;j<CDP;j++){const th=Math.acos(2*R()-1),ph=R()*TAU;CDS.push([Math.sin(th)*Math.cos(ph),Math.cos(th),Math.sin(th)*Math.sin(ph)]);}}
+function candies(t,cx,cz,k,spin){for(let i=0;i<NCD;i++){const [x,y,z,col,r,q]=CDU[i];const bob=spin?0.02*Math.sin(t*3+q*9):0;
+  for(let j=0;j<CDP;j++){const d=CDS[j];const nn=d;const c=shade(nn,col);const kk=k*(0.55+0.45*q);
+    CD.p.set([cx+x+d[0]*r,y+bob+d[1]*r,cz+z+d[2]*r],(i*CDP+j)*3);CD.c.set(sc(c,kk),(i*CDP+j)*3);}}upd(CD);}
+
+/* ---------- fioles (23 études) ---------- */
+const NVI=23,VIP=150;const VI=dyn(NVI*VIP,1.5);const VIU=[];{const R=mulberry32(2508);for(let i=0;i<NVI*VIP;i++)VIU.push([R(),R(),R()]);}
+/* ---------- verres + cristaux ---------- */
+const NGL=3200;const GL=dyn(NGL,1.4);const GLU=[];{const R=mulberry32(2509);for(let i=0;i<NGL;i++)GLU.push([R(),R(),R(),R()]);}
+/* ---------- zigzag « vision » de la mère ---------- */
+const NZZ=1400;const ZZ=dyn(NZZ,2.2);
+
+/* ---------- caméra (plans coupés) ---------- */
+const SHOTS=[
+ [0,4.4,[0.0,1.0,3.6,0.0,0.75,0],[0.0,0.95,3.2,0.0,0.72,0]],
+ [4.4,9.0,[0.0,0.95,3.9,0.0,0.6,0],[0.3,0.9,3.6,0.0,0.6,0]],
+ [9.0,13.4,[0.0,0.95,3.9,0.0,0.75,0],[0.0,0.95,3.6,0.0,0.75,0]],
+ [13.4,18.0,[-0.6,1.25,3.7,0.0,0.95,0],[-0.3,1.2,3.3,0.0,0.92,0]],
+ [18.0,21.25,[0.3,1.0,3.4,0.0,0.7,0],[0.0,1.0,3.1,0.0,0.7,0]],
+ [21.25,24.01,[0.0,1.0,3.1,0.0,0.7,0],[0.0,1.5,5.0,0.0,1.1,0]]];
+function camAt(t){const s=SHOTS.find(q=>t>=q[0]&&t<q[1])||SHOTS[SHOTS.length-1];const k=sm(lin(t,s[0],s[1]))*0.85+lin(t,s[0],s[1])*0.15;
+  const v=s[2].map((x,i)=>mix(x,s[3][i],k));cam.position.set(v[0],v[1],v[2]);cam.lookAt(v[3],v[4],v[5]);cam.updateMatrixWorld();}
+
+function glass(cx,t,colC,fill,k){/* verre cylindrique + cristaux */
+  let n=0;return (i0,i1)=>{for(let i=i0;i<i1;i++){const [u,v,q,w]=GLU[i];const a=v*TAU;let p,c;
+    if(q<0.6){p=[cx+Math.cos(a)*0.17,0.02+u*0.42,Math.sin(a)*0.17];const kk=0.16+0.10*Math.pow(Math.abs(Math.sin(a)),6);c=[kk*0.7,kk*0.85,kk*1.1];}
+    else{const rr=Math.sqrt(w)*0.15;p=[cx+Math.cos(a)*rr,0.03+u*0.42*fill+0.006*Math.sin(t*5+i),Math.sin(a)*rr];const kk=k*(0.35+0.4*((i*7)%5)/5);c=sc(colC,kk);}
+    GL.p.set(p,i*3);GL.c.set(c,i*3);}};}
+
+function stateScene(t){
+  for(const D of [KA,KB,MO,CD,VI,GL,ZZ])D.o.visible=false;
+  ST.o.visible=GR.o.visible=true;
+  if(t<4.4){
+    // enfant surexcité au-dessus des bonbons
+    KA.o.visible=CD.o.visible=true;
+    const ph=t*7.2;const hop=Math.abs(Math.sin(ph))*0.22*(1-sm(lin(t,2.55,2.9)));
+    buildPerson(KA,{pos:[0,0.18,-0.25],col:COLK,t,s:0.62,hop,arms:0.5+0.5*Math.abs(Math.sin(ph)),head:1.25,seed:1});
+    candies(t,0,0.35,1.1*sm(lin(t,0,0.6)),true);
+  } else if(t<9.0){
+    // 23 études en arc
+    VI.o.visible=true;
+    for(let i=0;i<NVI*VIP;i++){const s=Math.floor(i/VIP);const [u,v,q]=VIU[i];const ang=mix(-0.95,0.95,s/(NVI-1));const R0=1.6;
+      const cx=Math.sin(ang)*R0,cz=-Math.cos(ang)*R0+0.6+(s%2)*0.0;const on=sm(lin(t,4.6+s*0.09,4.9+s*0.09));const a=v*TAU;let p,c;
+      if(q<0.65){p=[cx+Math.cos(a)*0.075,0.25+u*0.7,cz+Math.sin(a)*0.075];const kk=0.22*on*(0.5+0.5*Math.pow(Math.abs(Math.cos(a)),4));c=[kk*0.7,kk*0.85,kk*1.15];}
+      else{const lvl=0.48*(0.6+0.4*Math.sin(s*1.7));p=[cx+Math.cos(a)*0.07*Math.sqrt(u),0.26+u*lvl,cz+Math.sin(a)*0.07*Math.sqrt(u)];const kk=0.85*on;c=s%2?[kk*0.45,kk*0.8,kk*1.2]:[kk*1.1,kk*1.05,kk*1.0];}
+      if(on<=0)p=NOFF;VI.p.set(p,i*3);VI.c.set(c,i*3);}upd(VI);
+  } else if(t<13.4){
+    // deux verres, deux enfants qui bougent pareil
+    GL.o.visible=KA.o.visible=KB.o.visible=true;
+    glass(-0.55,t,[1.15,1.1,1.05],0.55,1.0)(0,NGL/2);glass(0.55,t,[0.45,0.8,1.25],0.55,1.0)(NGL/2,NGL);upd(GL);
+    const ph=t*4.0;const hop=Math.abs(Math.sin(ph))*0.06;
+    buildPerson(KA,{pos:[-0.55,0.46,-0.35],col:COLK,t,s:0.5,hop,arms:0.25+0.25*Math.abs(Math.sin(ph)),head:1.25,seed:1});
+    buildPerson(KB,{pos:[0.55,0.46,-0.35],col:COLK2,t,s:0.5,hop,arms:0.25+0.25*Math.abs(Math.sin(ph)),head:1.25,seed:2});
+  } else if(t<18.0){
+    // mère + enfant sous placebo : la vision change quand on dit « sucre »
+    MO.o.visible=KA.o.visible=ZZ.o.visible=true;
+    buildPerson(MO,{pos:[-0.55,0,-0.1],col:COLM,t,s:1.0,seed:3});
+    buildPerson(KA,{pos:[0.45,0,0.05],col:COLK,t,s:0.62,head:1.25,seed:1,hop:0.01*Math.abs(Math.sin(t*2))});
+    const z=sm(lin(t,14.9,15.7));
+    for(let i=0;i<NZZ;i++){const u=i/NZZ;const ring=i%3;const a=u*TAU*3+t*1.2;const rr=0.42+ring*0.09;
+      const zig=0.08*Math.sign(Math.sin(u*TAU*42+t*9))*z;const cy=0.62+Math.sin(a*0.5+ring)*0.35;
+      const p=[0.45+Math.cos(a)*(rr+zig),cy,0.05+Math.sin(a)*(rr+zig)*0.5];const k=0.55*z*(0.6+0.4*Math.sin(u*40+t*3));
+      ZZ.p.set(p,i*3);ZZ.c.set([k*1.2,k*0.3,k*0.95],i*3);}upd(ZZ);
+  } else {
+    // nuance : enfant calme, bonbons rangés, petit effet pas exclu
+    KA.o.visible=CD.o.visible=true;const end=t>=21.25?mix(1,0.6,sm(lin(t,21.25,22))):1;
+    buildPerson(KA,{pos:[0,0.0,-0.25],col:COLK,glow:end,t,s:0.62,head:1.25,seed:1,hop:0.015*Math.abs(Math.sin(t*2.2))});
+    candies(t,0.0,0.45,0.55*end,false);
+  }
+  for(let i=0;i<NST;i++){const [x,y,z,q,w]=STU[i];const tw=0.6+0.4*Math.sin(t*(0.8+w)+q*20);const k=0.07*tw*(0.4+q);
+    const col=[[1.0,0.45,0.75],[1.0,0.8,0.35],[0.4,0.9,1.0]][i%3];ST.p.set([x,y+0.05*Math.sin(t*0.5+q*6),z],i*3);ST.c.set(sc(col,k),i*3);}upd(ST);
+  for(let i=0;i<NGR;i++){const [x,z,q]=GRU[i];const k=0.05*(0.55+0.45*q);GR.p.set([x,0,z],i*3);
+    const gx=Math.abs((x*2.5)%1-0.5)<0.03||Math.abs((z*2.5)%1-0.5)<0.03?1.8:1;GR.c.set([k*0.55*gx,k*0.5*gx,k*0.9*gx],i*3);}upd(GR);
+  bloom.strength=0.75;
+}

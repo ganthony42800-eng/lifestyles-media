@@ -1,0 +1,13 @@
+/* ---------- textes ---------- */
+const B=[
+ {id:'q1',a:0,z:2.5,y:200,L:[['sb','font-size:60px','Le sucre rend les enfants…'],['bk','font-size:150px','<span class="ma">surexcités</span>'],['bk','font-size:150px','&#8239;?']]},
+ {id:'st',a:2.6,z:4.3,y:250,stamp:1,L:[['','font-size:96px','<span id="stampBox">MYTHE</span>']]},
+ {id:'st2',a:3.05,z:4.3,y:430,L:[['sb','font-size:50px','En moyenne. Et on l’a <span class="go">testé</span>.']]},
+ {id:'v1',a:4.4,z:9.0,y:170,stg:0.45,L:[['md','font-size:52px','JAMA, 1995&#8239;:'],['bk','font-size:110px','<span class="cy">23 études</span>'],['sb','font-size:48px','Sucre ou faux sucre (édulcorant),'],['sb','font-size:48px','sans que personne sache lequel.']]},
+ {id:'c1',a:9.0,z:13.4,y:170,stg:0.55,L:[['md','font-size:52px','Résultat, en moyenne&#8239;:'],['bk','font-size:96px','<span class="go">aucun effet net</span>'],['sb','font-size:48px','ni sur le comportement,'],['sb','font-size:48px','ni sur la concentration.']]},
+ {id:'m1',a:13.4,z:18.0,y:170,stg:0.55,L:[['md','font-size:48px','35 mères, leur fils de 5-7 ans.'],['bk','font-size:76px','Tous&nbsp;: <span class="cy">placebo</span>.'],['sb','font-size:46px','À certaines, on dit «&#8239;sucre&#8239;».'],['bk','font-size:76px','Elles le voient'],['bk','font-size:76px','<span class="ma">plus agité</span>.']]},
+ {id:'p1',a:18.0,z:21.15,y:170,stg:0.45,L:[['md','font-size:56px','La nuance&#8239;:'],['bk','font-size:72px','un petit effet'],['bk','font-size:72px','n’est <span class="go">pas exclu</span>.'],['sb','font-size:44px','Et le sucre reste à limiter (dents, poids).']]},
+ {id:'sh',a:19.4,z:21.15,y:720,btn:1,L:[['bd','font-size:36px','<span id="shb">Envoie ça au parent qui accuse les bonbons</span>']]},
+ {id:'en',a:21.25,z:23.85,y:220,L:[['bd','font-size:46px','<span class="cy">Ép.&nbsp;26</span>&#8239;: les cheveux'],['bk','font-size:92px','poussent après'],['bk','font-size:92px','la mort&#8239;?']]},
+ {id:'bt',a:21.6,z:23.85,y:590,btn:1,L:[['bd','font-size:50px','<span id="btn">Abonne-toi</span>']]},
+];
