@@ -1,0 +1,5 @@
+# « Je suis excité » · FORCE MENTALE · scène 3D « cœur de verre »
+
+Reel 9:16 1080×1920, 12 s, 30 i/s, H.264 + AAC, faststart, 9,7 Mo. Remplace la version gabarit fait-anime (defi15, réseau de points + texte : trop faible au regard de la consigne visuelle du 28/11). Métaphore visuelle : sphère de verre (cœur) sur socle métal au centre d'une arène de gradins à liserés UV ; tempête de particules rouge-violet battant à ~100 bpm, tracé cardiaque circulaire au sol, ondes de pouls ; bascule « je suis excité » : même battement, les particules virent à l'or-émeraude et s'organisent en vortex qui monte en faisceau ; trois monolithes CHANT / DISCOURS / MATHS allumés par des arcs dorés ; sol d'obsidienne avec reflet réel, poussière, cônes volumétriques, bloom. Source scène : tools/motion-engine/exemples/2026-11-29-je-suis-excite-coeur/. Son : nappe originale reprise de defi15. Signature officielle collée telle quelle. 100 % code, zéro dépense.
+
+Source : Brooks A. W., « Get excited: reappraising pre-performance anxiety as excitement », J. Exp. Psychol. Gen. 143(3), 2014 (karaoké : 80,52 % « excité » / 69,27 % « calme » / 52,98 % « anxieux », communiqué APA déc. 2013).
