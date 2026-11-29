@@ -1,0 +1,5 @@
+# Bain glacé après la muscu · SPORT · scène 3D « salle futuriste »
+
+Reel 9:16 1080×1920, 12 s, 30 i/s, H.264 + AAC, faststart, 14,9 Mo. Remplace la version gabarit fait-anime (defi10). Scène : plateau d'haltérophilie (bois verni + caoutchouc, reflet réel), portiques néon UV, barre olympique chargée (disques à liserés or), faisceau hélicoïdal de « fibres » dorées qui monte puis gèle (bleu glacier, ralenti, tassé) quand la cuve de verre aux glaçons s'allume et que la brume froide rampe au sol ; puis deux colonnes illustratives RÉCUP ACTIVE (or) / BAIN FROID (glacier), hauteurs non à l'échelle (mention à l'écran). Source scène : tools/motion-engine/exemples/2026-11-29-bain-froid-muscu/. Son : nappe originale reprise. Signature officielle collée telle quelle. 100 % code, zéro dépense.
+
+Source : Roberts L. A. et al., J. Physiol. 593(18), 2015 (PMC4594298). Vérification : titre de l'article primaire confirmé par recherche (PMC, QUT eprints) ; lecture du résumé impossible pendant le run (WebFetch non autorisé) → légende sans pourcentages, protocole repris du dossier défi 28/11.
