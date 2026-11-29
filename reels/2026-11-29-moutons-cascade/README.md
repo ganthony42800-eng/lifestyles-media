@@ -1,0 +1,5 @@
+# Compter les moutons ? Mythe · SCIENCE/SOMMEIL · scène 3D « moutons → cascade »
+
+Reel 9:16 1080×1920, 12 s, 30 i/s, H.264 + AAC, faststart, 9,5 Mo. Scène : sol laqué nuit à poussière d'étoiles avec reflet réel, lit flottant laqué/satin, lune, barrière néon or ; moutons en laine satinée qui sautent en boucle avec compteur ; nuage de « soucis » en particules UV/rouge qui grossit autour de l'oreiller ; bascule : les soucis se dissolvent en émeraude et filent vers une cascade de particules émeraude/or entre des roches laquées, brume et bassin. Source scène : tools/motion-engine/exemples/2026-11-29-moutons-cascade/. Son : nappe originale reprise. Signature officielle collée telle quelle. 100 % code, zéro dépense.
+
+Source : Harvey & Payne, Behaviour Research and Therapy 40 (2002) 267 — titre primaire lu (« distraction with imagery versus general distraction ») + compte rendu New Scientist du 26/01/2002 (3 conditions : scène imaginée / distraction type « compter les moutons » / aucune consigne ; imagerie = endormissement plus rapide, moutons = pas mieux). Résumé PubMed non lu (WebFetch refusé en run planifié) → aucun chiffre affiché.
