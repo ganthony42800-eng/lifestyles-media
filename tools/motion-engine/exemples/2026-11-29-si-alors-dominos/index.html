@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8">
+<title>Une phrase « si… alors » — Lifestyles</title>
+<style>
+@font-face{font-family:IDBk;src:url(/engine/fonts/InterDisplay-Black.otf)}
+@font-face{font-family:IDSb;src:url(/engine/fonts/InterDisplay-SemiBold.otf)}
+@font-face{font-family:IDBd;src:url(/engine/fonts/InterDisplay-Bold.otf)}
+@font-face{font-family:IDMd;src:url(/engine/fonts/InterDisplay-Medium.otf)}
+@font-face{font-family:IMd;src:url(/engine/fonts/Inter-Medium.otf)}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#04040B}
+#gl{position:absolute;left:0;top:0;width:1080px;height:1920px}
+#vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 85% 65% at 50% 50%,rgba(4,4,12,0) 55%,rgba(4,4,12,.72) 100%)}
+.blk{position:absolute;left:60px;width:960px;opacity:0}
+.blk::before{content:'';position:absolute;inset:-50px -20px;z-index:-1;background:radial-gradient(closest-side,rgba(4,4,14,.74),rgba(4,4,14,.42) 60%,rgba(4,4,14,0))}
+.ln{display:block;text-align:center;color:#F6F4FB;white-space:nowrap;transform-origin:50% 82%;line-height:1.12;text-shadow:0 2px 12px rgba(2,2,10,.8)}
+.bk{font-family:IDBk}.sb{font-family:IDSb}.md{font-family:IDMd}.bd{font-family:IDBd}
+.go{color:#FFC14D;text-shadow:0 0 26px rgba(255,193,77,.5),0 2px 10px rgba(2,2,10,.8)}
+.vi{color:#B99BFF;text-shadow:0 0 26px rgba(150,110,255,.6),0 2px 10px rgba(2,2,10,.8)}
+.em{color:#46F0A8;text-shadow:0 0 26px rgba(70,240,168,.5),0 2px 10px rgba(2,2,10,.8)}
+.st{text-decoration:line-through;text-decoration-color:#FF5A7A;text-decoration-thickness:7px;color:#C9C6D6}
+.pl{display:inline-block;font-family:IMd;font-size:30px;color:#EEF0F6;padding:8px 24px;border-radius:26px;background:rgba(10,8,24,.82);border:1px solid rgba(255,255,255,.22);text-shadow:none}
+.src{position:absolute;left:540px;top:1580px;transform:translateX(-50%);white-space:nowrap;opacity:0}
+#pillW{position:absolute;left:0;width:1080px;top:120px;display:flex;justify-content:center;opacity:0}
+#pill{height:58px;padding:0 28px;border:2px solid #46F0A8;border-radius:32px;background:rgba(10,8,24,.82);color:#F6F4FB;font-family:IDBd;font-size:30px;letter-spacing:.12em;display:flex;align-items:center;box-shadow:0 0 18px rgba(70,240,168,.35)}
+#shb{display:inline-block;padding:14px 38px 18px;border-radius:50px;background:#FFC14D;color:#140A00;box-shadow:0 0 30px rgba(255,193,77,.6);text-shadow:none}
+#sig{position:absolute;opacity:.97;filter:drop-shadow(0 2px 8px rgba(2,2,10,.7))}
+#sim{position:absolute;left:70px;top:1720px;font-family:IMd;font-size:26px;color:rgba(236,240,248,.8);padding:3px 14px;border-radius:18px;background:rgba(10,8,24,.6)}
+</style>
+<script type="importmap">{"imports":{"three":"/engine/vendor/three/three.module.js","three/addons/":"/engine/vendor/three/addons/"}}</script>
+</head><body>
+<div id="vig"></div>
+<div id="texts"></div>
+<div id="pillW"><div id="pill">ORGANISATION · HABITUDES</div></div>
+<div class="src" id="srcA"><span class="pl">Gollwitzer &amp; Sheeran · Adv. Exp. Soc. Psychol. 2006</span></div>
+<div id="sim">Illustration 3D</div>
+<img id="sig" src="signature-officielle.png" alt="">
+<script type="module">
+import * as THREE from 'three';
+import {EffectComposer} from 'three/addons/postprocessing/EffectComposer.js';
+import {RenderPass} from 'three/addons/postprocessing/RenderPass.js';
+import {UnrealBloomPass} from 'three/addons/postprocessing/UnrealBloomPass.js';
+import {OutputPass} from 'three/addons/postprocessing/OutputPass.js';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
+const RW=720,RH=1280;
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));const lin=(t,a,b)=>clamp((t-a)/(b-a));const mix=(a,b,k)=>a+(b-a)*k;
+const sm=x=>{x=clamp(x);return x*x*(3-2*x)};const eio=x=>{x=clamp(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2};
+const springE=p=>p>=1?1:(p<=0?0:1-Math.exp(-5.2*p)*Math.cos(8.6*p));const eback=x=>{x=clamp(x);const c1=1.9,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2);};
+function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+
+const r=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});
+r.setPixelRatio(1);r.setSize(RW,RH,false);r.domElement.id='gl';document.body.prepend(r.domElement);
+r.toneMapping=THREE.ACESFilmicToneMapping;r.toneMappingExposure=1.0;r.shadowMap.enabled=true;r.shadowMap.type=THREE.PCFSoftShadowMap;
+const S=new THREE.Scene();S.background=new THREE.Color('#04040B');S.fog=new THREE.FogExp2('#05040C',0.06);
+const pm=new THREE.PMREMGenerator(r);S.environment=pm.fromScene(new RoomEnvironment(),0.04).texture;S.environmentIntensity=0.15;
+const cam=new THREE.PerspectiveCamera(48,RW/RH,0.05,120);
+const comp=new EffectComposer(r);comp.setPixelRatio(1);comp.setSize(RW,RH);comp.addPass(new RenderPass(S,cam));
+const bloom=new UnrealBloomPass(new THREE.Vector2(RW,RH),0.55,0.5,0.4);comp.addPass(bloom);comp.addPass(new OutputPass());
+
+/* ---------- monde réel + monde miroir (reflet du sol) ---------- */
+const W=new THREE.Group();S.add(W);
+const M=new THREE.Group();M.scale.y=-1;S.add(M);
+function add(o){W.add(o);const c=o.clone();M.add(c);return [o,c];}
+
+/* sol : pierre noire polie, joints dorés, semi-transparent pour laisser voir le reflet */
+function floorTex(){const c=document.createElement('canvas');c.width=1024;c.height=1024;const g=c.getContext('2d');const R=mulberry32(4);
+  g.fillStyle='#07060E';g.fillRect(0,0,1024,1024);
+  for(let i=0;i<60;i++){g.strokeStyle=`rgba(${120+R()*60},${100+R()*40},${160+R()*60},${0.03+R()*0.05})`;g.lineWidth=1+R()*2;g.beginPath();let x=R()*1024,y=R()*1024;g.moveTo(x,y);for(let k=0;k<8;k++){x+=(R()-0.5)*180;y+=(R()-0.5)*180;g.lineTo(x,y);}g.stroke();}
+  g.strokeStyle='rgba(255,190,90,.55)';g.lineWidth=3;for(let k=0;k<=1024;k+=256){g.beginPath();g.moveTo(k,0);g.lineTo(k,1024);g.stroke();g.beginPath();g.moveTo(0,k);g.lineTo(1024,k);g.stroke();}
+  const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(10,10);t.anisotropy=8;return t;}
+const floor=new THREE.Mesh(new THREE.PlaneGeometry(40,40),new THREE.MeshStandardMaterial({map:floorTex(),roughness:0.18,metalness:0.3,transparent:true,opacity:0.86}));
+floor.rotation.x=-Math.PI/2;floor.position.set(0,0,-6);floor.receiveShadow=true;S.add(floor);
+
+/* chemin des dominos : courbe en S à travers une galerie de portiques */
+const path=new THREE.CatmullRomCurve3([new THREE.Vector3(-0.2,0,3.2),new THREE.Vector3(0.6,0,1.2),new THREE.Vector3(-0.5,0,-1.2),new THREE.Vector3(0.5,0,-3.6),new THREE.Vector3(0,0,-6.4),new THREE.Vector3(0,0,-8.6)]);
+const N=26;const DH=0.5,DW=0.28,DT=0.08;const SP=path.getLength()/N;
+const domM=new THREE.MeshPhysicalMaterial({color:'#15131F',metalness:0.85,roughness:0.22,clearcoat:1,clearcoatRoughness:0.1,emissive:'#000000'});
+const edgeG=new THREE.BoxGeometry(DW*1.02,0.012,DT*1.05);
+const doms=[];
+for(let i=0;i<N;i++){const u=(i+0.5)/N;const p=path.getPointAt(u);const tg=path.getTangentAt(u);
+  const piv=new THREE.Group();piv.position.copy(p);piv.rotation.y=Math.atan2(tg.x,tg.z);
+  const mat=domM.clone();const m=new THREE.Mesh(new RoundedBoxGeometry(DW,DH,DT,3,0.012),mat);m.position.set(0,DH/2,-DT/2);m.castShadow=true;
+  const em=new THREE.MeshBasicMaterial({color:new THREE.Color(0.3,0.22,1.3)});const e1=new THREE.Mesh(edgeG,em);e1.position.set(0,DH-0.01,-DT/2);const e2=e1.clone();e2.position.y=0.012;
+  piv.add(m,e1,e2);const [a,b]=add(piv);doms.push({a,b,mat,em});}
+/* portiques : architecture futuriste */
+const frameM=new THREE.MeshStandardMaterial({color:'#100E1C',metalness:0.9,roughness:0.28});
+const uvM=new THREE.MeshBasicMaterial({color:new THREE.Color(0.3,0.2,1.1)});
+const emM=new THREE.MeshBasicMaterial({color:new THREE.Color(0.15,1.0,0.55)});
+const goldM=new THREE.MeshBasicMaterial({color:new THREE.Color(1.6,1.0,0.3)});
+for(let k=0;k<7;k++){const z=2.4-k*1.9;const w=3.6+k*0.15,h=4.2;const g=new THREE.Group();g.position.set(0,0,z);
+  for(const sx of [-1,1]){const col=new THREE.Mesh(new THREE.BoxGeometry(0.22,h,0.32),frameM);col.position.set(sx*w/2,h/2,0);g.add(col);
+    const n=new THREE.Mesh(new THREE.BoxGeometry(0.03,h*0.92,0.03),k%3===1?emM:uvM);n.position.set(sx*(w/2-0.13),h/2,0.17);g.add(n);}
+  const beam=new THREE.Mesh(new THREE.BoxGeometry(w+0.22,0.22,0.32),frameM);beam.position.set(0,h,0);g.add(beam);
+  const nb=new THREE.Mesh(new THREE.BoxGeometry(w-0.2,0.03,0.03),k%2?goldM:uvM);nb.position.set(0,h-0.13,0.17);g.add(nb);
+  add(g);}
+/* tours en arrière-plan */
+{const R=mulberry32(7);for(let i=0;i<26;i++){const sx=R()<0.5?-1:1;const h=3+R()*9;const tw=new THREE.Mesh(new THREE.BoxGeometry(0.8+R()*1.4,h,0.8+R()*1.4),frameM);tw.position.set(sx*(3.6+R()*6),h/2,-4-R()*14);W.add(tw);
+  for(let j=0;j<3;j++){const l=new THREE.Mesh(new THREE.BoxGeometry(0.9,0.025,0.025),R()<0.3?goldM:uvM);l.position.set(tw.position.x,0.6+R()*h,tw.position.z+0.8);W.add(l);}}}
+
+/* déclencheur : horloge 07:00 en anneau de verre */
+function clockTex(){const c=document.createElement('canvas');c.width=512;c.height=256;const g=c.getContext('2d');return {c,g,t:new THREE.CanvasTexture(c)};}
+const CK=clockTex();CK.t.colorSpace=THREE.SRGBColorSpace;let lastClock='';
+function drawClock(str,glow){if(str+glow===lastClock)return;lastClock=str+glow;const g=CK.g;g.clearRect(0,0,512,256);g.font='900 170px IDBk';g.textAlign='center';g.textBaseline='middle';
+  g.shadowColor=glow>0.5?'rgba(255,190,70,1)':'rgba(140,110,255,1)';g.shadowBlur=18;g.fillStyle=glow>0.5?'#FFD27A':'#C9B8FF';g.fillText(str,256,136);CK.t.needsUpdate=true;}
+const ckPos=new THREE.Vector3(-0.45,0.95,4.0);
+const ring=new THREE.Mesh(new THREE.TorusGeometry(0.62,0.045,24,96),new THREE.MeshPhysicalMaterial({color:'#e8e2ff',metalness:0.2,roughness:0.05,transmission:0.6,thickness:0.3,clearcoat:1,emissive:'#3a2a90',emissiveIntensity:0.6}));
+
+const disc=new THREE.Mesh(new THREE.CircleGeometry(0.58,64),new THREE.MeshPhysicalMaterial({color:'#0b0a18',metalness:0.4,roughness:0.15,transparent:true,opacity:0.75,clearcoat:1}));disc.position.set(0,0,-0.02);
+const face=new THREE.Mesh(new THREE.PlaneGeometry(1.0,0.5),new THREE.MeshBasicMaterial({map:CK.t,transparent:true,depthWrite:false,toneMapped:false}));face.position.set(0,0,0.01);
+const pulse=new THREE.Mesh(new THREE.TorusGeometry(0.62,0.02,12,96),new THREE.MeshBasicMaterial({color:new THREE.Color(1.8,1.1,0.3),transparent:true,opacity:0}));
+const ckG=new THREE.Group();ckG.add(ring,disc,face,pulse);ckG.scale.setScalar(0.62);S.add(ckG);
+const ped=new THREE.Mesh(new THREE.CylinderGeometry(0.05,0.1,0.56,24),frameM);ped.position.set(ckPos.x,0.28,ckPos.z);add(ped);
+/* ligne de signal dorée au sol : du piédestal au premier domino */
+const sigPts=[new THREE.Vector3(ckPos.x,0.012,ckPos.z),new THREE.Vector3(-0.6,0.012,3.6),path.getPointAt(0.5/N).clone().setY(0.012)];
+const sigCurve=new THREE.CatmullRomCurve3(sigPts);
+const sigM=new THREE.ShaderMaterial({transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,uniforms:{uP:{value:0}},
+  vertexShader:`varying vec2 vU;void main(){vU=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
+  fragmentShader:`uniform float uP;varying vec2 vU;void main(){float on=step(vU.x,uP);float head=exp(-pow((vU.x-uP)*18.,2.));gl_FragColor=vec4(vec3(1.6,1.0,0.25)*(on*0.7+head*2.0),1.);}`});
+const sigLine=new THREE.Mesh(new THREE.TubeGeometry(sigCurve,80,0.015,8,false),sigM);S.add(sigLine);
+/* orbe « action » au bout */
+const endP=path.getPointAt(1).clone();
+const orb=new THREE.Mesh(new THREE.IcosahedronGeometry(0.32,5),new THREE.MeshPhysicalMaterial({color:'#ffd27a',metalness:1,roughness:0.12,emissive:'#ff9a20',emissiveIntensity:0.2,clearcoat:1}));
+orb.position.set(endP.x,0.6,endP.z-0.4);const [orbA,orbB]=add(orb);
+/* poussière dorée + éclats */
+const NP=700;const pG=new THREE.BufferGeometry();const pP=new Float32Array(NP*3),pK=new Float32Array(NP);const PU=[];{const R=mulberry32(12);for(let i=0;i<NP;i++){PU.push([(R()*2-1)*5,R()*4.5,3.5-R()*14,R(),R()]);}}
+pG.setAttribute('position',new THREE.BufferAttribute(pP,3));pG.setAttribute('aK',new THREE.BufferAttribute(pK,1));
+const pM=new THREE.ShaderMaterial({transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,uniforms:{uH:{value:RH}},
+  vertexShader:`attribute float aK;varying float vK;uniform float uH;void main(){vK=aK;vec4 mv=modelViewMatrix*vec4(position,1.);gl_Position=projectionMatrix*mv;gl_PointSize=clamp(uH*0.006/(-mv.z)*(1.+aK*3.),1.,40.);}`,
+  fragmentShader:`varying float vK;void main(){float d=length(gl_PointCoord-.5);float a=smoothstep(.5,0.,d);gl_FragColor=vec4(mix(vec3(0.5,0.4,1.2),vec3(1.4,0.95,0.35),vK)*a*(0.25+0.9*vK),1.);}`});
+const dust=new THREE.Points(pG,pM);dust.frustumCulled=false;S.add(dust);
+/* lumières + cônes volumétriques */
+S.add(new THREE.HemisphereLight('#5b48ff','#120a06',0.12));
+const key=new THREE.SpotLight('#fff0d8',70,30,0.5,0.6,1.3);key.position.set(1.5,9,1);key.target.position.set(0,0,-1);key.castShadow=true;key.shadow.mapSize.set(1024,1024);S.add(key,key.target);
+const uvL=new THREE.PointLight('#7a5bff',7,12,1.5);uvL.position.set(-2.5,3.2,-3);S.add(uvL);
+const emL=new THREE.PointLight('#30f0a0',8,10,1.5);emL.position.set(2,2,-4);S.add(emL);
+const goldL=new THREE.PointLight('#ffb040',0,6,1.6);S.add(goldL);
+for(const [x,z,c] of [[0,0.5,'#fff1dc'],[-1.8,-4,'#9a7bff'],[1.6,-7,'#46f0a8']]){
+  const cone=new THREE.Mesh(new THREE.ConeGeometry(2.6,9,48,1,true),new THREE.ShaderMaterial({transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,side:THREE.DoubleSide,
+    uniforms:{uC:{value:new THREE.Color(c)},uI:{value:0.022}},vertexShader:`varying float vY;varying vec3 vN;varying vec3 vV;void main(){vY=position.y;vN=normalize(normalMatrix*normal);vec4 mv=modelViewMatrix*vec4(position,1.);vV=normalize(-mv.xyz);gl_Position=projectionMatrix*mv;}`,
+    fragmentShader:`uniform vec3 uC;uniform float uI;varying float vY;varying vec3 vN;varying vec3 vV;void main(){float f=pow(abs(dot(vN,vV)),2.0);float h=smoothstep(-4.5,4.5,vY);gl_FragColor=vec4(uC*uI*f*h,1.);}`}));
+  cone.position.set(x,4.5,z);S.add(cone);}
+
+/* ---------- temps ---------- */
+const T_TRIG=3.55, T_SIG=0.55, T0=T_TRIG+T_SIG, DTD=0.2, FALL=0.32;
+const REST=Math.asin(Math.min(0.98,(SP-0.02)/DH)); // angle quand il repose sur le suivant
+function domAngle(i,t){const s=T0+i*DTD;const k=lin(t,s,s+FALL);const target=i===N-1?1.45:REST;return target*k*k*(1+0.05*Math.sin(k*Math.PI));}
+function stateScene(t){
+  // horloge 06:59 → 07:00
+  const trig=t>=T_TRIG;drawClock(trig?'07:00':'06:59',trig?1:0);
+  const pk=lin(t,T_TRIG,T_TRIG+0.9);pulse.material.opacity=trig?0.6*(1-pk):0;pulse.scale.setScalar(1+pk*1.6);
+  ring.material.emissive.set(trig?'#a06a10':'#3a2a90');ring.material.emissiveIntensity=trig?0.45+0.7*(1-pk):0.45;
+  ckG.position.set(ckPos.x,ckPos.y+0.04*Math.sin(t*1.6),ckPos.z);ckG.rotation.y=0.25+0.05*Math.sin(t*0.9);
+  sigM.uniforms.uP.value=lin(t,T_TRIG+0.05,T0)*1.02;
+  // dominos
+  let front=-1;
+  for(let i=0;i<N;i++){const a=domAngle(i,t);const d=doms[i];d.a.rotation.x=a;d.b.rotation.x=a;
+    const lit=lin(t,T0+i*DTD,T0+i*DTD+0.25);if(lit>0)front=i;
+    d.mat.emissive.setRGB(0.16*lit,0.09*lit,0.015*lit);
+    d.em.color.setRGB(mix(0.3,1.25,lit),mix(0.22,0.78,lit),mix(1.1,0.18,lit));
+    const idle=t<T_TRIG?0.03*Math.sin(t*2+i)*lin(t,0.3,1.2)*(i<3?1:0):0;if(i<3&&t<T0){d.a.rotation.x+=idle;d.b.rotation.x+=idle;}}
+  if(front>=0){const p=path.getPointAt(clamp((front+0.5)/N,0,1));goldL.position.set(p.x,0.5,p.z);goldL.intensity=3;}else goldL.intensity=0;
+  // orbe final
+  const hit=T0+(N-1)*DTD+FALL;const ho=lin(t,hit,hit+0.6);
+  for(const o of [orbA,orbB]){o.material.emissiveIntensity=0.2+1.4*ho;o.scale.setScalar(1+0.25*Math.exp(-Math.max(0,t-hit)*5)*(t>hit?1:0));o.rotation.y=t*0.6;}
+  orbA.position.y=0.6+0.05*Math.sin(t*2);orbB.position.y=orbA.position.y;
+  // poussière
+  for(let i=0;i<NP;i++){const [x,y,z,q,w]=PU[i];let px=x+0.15*Math.sin(t*0.4+q*9),py=(y+t*0.08*(0.3+w))%4.5,pz=z;let k=0.15+0.25*q;
+    const fr=front>=0?path.getPointAt(clamp((front+0.5)/N,0,1)):null;if(fr){const dd=Math.hypot(px-fr.x,pz-fr.z);k+=Math.max(0,1-dd/1.6)*0.8;}
+    if(t>hit){const dd=Math.hypot(px-orbA.position.x,pz-orbA.position.z);k+=Math.max(0,1-dd/3)*ho;}
+    pP[i*3]=px;pP[i*3+1]=py;pP[i*3+2]=pz;pK[i]=clamp(k);}
+  pG.attributes.position.needsUpdate=true;pG.attributes.aK.needsUpdate=true;
+  bloom.strength=0.55+0.15*ho;
+}
+/* caméra */
+function camAt(t){let P,L;
+  const fp=i=>path.getPointAt(clamp((i+0.5)/N,0,1));
+  if(t<3.4){const k=sm(lin(t,0,3.4));P=new THREE.Vector3(mix(1.4,0.9,k),mix(1.0,1.05,k),mix(7.4,6.6,k));L=new THREE.Vector3(mix(-0.3,-0.5,k),mix(0.55,0.65,k),mix(2.6,3.4,k));}
+  else if(t<6.4){const k=eio(lin(t,3.4,6.4));P=new THREE.Vector3(mix(0.9,1.2,k),mix(1.05,0.8,k),mix(6.6,4.6,k));const f=fp(Math.max(0,(t-T0)/DTD));L=new THREE.Vector3(mix(-0.6,f.x,k),mix(0.75,0.3,k),mix(4.0,f.z,k));}
+  else if(t<9.4){const k=lin(t,6.4,9.4);const fi=Math.max(0,(t-T0)/DTD);const f=fp(fi);const f2=fp(fi+5);P=new THREE.Vector3(f.x+mix(1.3,1.0,k),mix(0.75,0.95,k),f.z+mix(1.3,1.6,k));L=new THREE.Vector3(f2.x,0.35,f2.z);}
+  else{const k=eio(lin(t,9.4,12));const fi=Math.max(0,(t-T0)/DTD);const f=fp(Math.min(N-1,fi));P=new THREE.Vector3(mix(f.x+1.0,1.6,k),mix(0.95,3.6,k),mix(f.z+1.6,0.2,k));L=new THREE.Vector3(mix(f.x,0,k),mix(0.35,0.4,k),mix(f.z-1,-6.5,k));}
+  cam.position.copy(P);cam.lookAt(L);}
+/* ---------- textes ---------- */
+const BL=[
+ {a:0,z:3.4,y:230,stg:0.35,L:[['sb','font-size:62px','<span class="st">«&#8239;Je vais faire du sport.&#8239;»</span>'],['bk','font-size:112px','Ça ne marche'],['bk','font-size:112px','<span class="vi">presque jamais</span>.']]},
+ {a:3.4,z:6.4,y:200,stg:0.28,L:[['bd','font-size:56px','Remplace-la par <span class="go">1 phrase</span>&#8239;:'],['bk','font-size:96px','<span class="go">SI</span> il est 7&#8239;h,'],['bk','font-size:96px','<span class="em">ALORS</span> je mets'],['bk','font-size:96px','mes baskets.']]},
+ {a:6.4,z:9.4,y:220,stg:0.3,L:[['bd','font-size:58px','<span class="go">94 études</span> · + de 8&#8239;000 personnes'],['bk','font-size:104px','Effet <span class="em">moyen</span>'],['bk','font-size:104px','<span class="em">à fort</span>'],['sb','font-size:48px','Le signal déclenche le geste.']]},
+ {a:9.4,z:12.0,y:200,stg:0.25,L:[['md','font-size:52px','La nuance&#8239;:'],['bk','font-size:80px','surtout pour <span class="go">démarrer</span>.'],['sb','font-size:46px','Pour durer, il faut que ça compte.']]},
+ {a:10.2,z:12.0,y:600,btn:1,L:[['bd','font-size:38px','<span id="shb">Écris ton « si… alors » en commentaire</span>']]},
+];
+const TX=document.getElementById('texts');
+BL.forEach(b=>{const d=document.createElement('div');d.className='blk';d.style.top=b.y+'px';b.el=d;b.lines=[];
+  b.L.forEach(([cls,css,html])=>{const ln=document.createElement('div');ln.className='ln '+cls;ln.style.cssText=css;ln.innerHTML=html;d.appendChild(ln);b.lines.push(ln);});TX.appendChild(d);});
+const $=id=>document.getElementById(id);
+function styleText(t){
+  for(const b of BL){const el=b.el;if(t<b.a-0.02||t>b.z+0.02){el.style.opacity=0;continue;}el.style.opacity=1;
+    b.lines.forEach((L,li)=>{let op=1,sx=1,sy=1;const la=b.a+li*(b.stg||0.12);
+      if(b.btn){const k=lin(t,b.a,b.a+0.32);sx=sy=mix(0.6,1,eback(k))*(1+0.03*Math.sin(Math.max(0,t-b.a-0.5)*6));op=lin(t,b.a,b.a+0.06);}
+      else if(t<la)op=0;else if(t<la+0.6){const p=lin(t,la,la+0.28);const e=springE(p);sy=mix(1.45,1,e);sx=mix(0.94,1,e);op=lin(p,0,0.3);}
+      if(t>b.z-0.22&&b.z<11.9){const p=lin(t,b.z-0.22,b.z);op*=1-p;sy*=mix(1,0.6,p);}
+      L.style.opacity=op.toFixed(3);L.style.transform=`scale(${sx.toFixed(4)},${sy.toFixed(4)})`;});}
+  const so=(id,a,z)=>{$(id).style.opacity=(lin(t,a,a+0.2)*(1-lin(t,z-0.22,z))).toFixed(3);};so('srcA',6.7,12.0);
+  $('pillW').style.opacity=(1-lin(t,3.1,3.35)).toFixed(3);
+  const g=eio(lin(t,10.0,10.6));const w=260+220*g,h=w*379/1160;const top=1540-h;const s=$('sig');s.style.width=w+'px';s.style.left=(960-w)+'px';s.style.top=top+'px';
+}
+window.renderAt=(t)=>{camAt(t);stateScene(t);styleText(t);comp.render();};
+window.sceneReady=(async()=>{for(const f of ['IDBk','IDSb','IDBd','IDMd','IMd'])await document.fonts.load(`100px ${f}`);await document.fonts.ready;
+  for(const b of BL){b.el.style.opacity=1;for(const L of b.lines){L.style.opacity=1;L.style.transform='none';const rg=document.createRange();rg.selectNodeContents(L);const bb=rg.getBoundingClientRect();
+    if(bb.left<62||bb.right>1018)console.warn('trop large',Math.round(bb.left),Math.round(bb.right),L.textContent);}b.el.style.opacity=0;}
+  window.renderAt(0);})();
+</script></body></html>

@@ -1,0 +1,5 @@
+# Une phrase « si… alors » · ORGANISATION · scène 3D dominos
+
+Reel 9:16 1080×1920, 12 s, 30 i/s, H.264 + AAC, faststart. Remplace la version gabarit fait-anime (defi02, réseau de points + texte : jugé trop faible au regard de la consigne visuelle du 28/11). Scène three.js « architecture futuriste » : galerie de portiques métal à néons UV/émeraude/or, sol de pierre noire polie à joints dorés avec reflet réel (monde miroir), horloge-anneau de verre 06:59 → 07:00, ligne de signal dorée, cascade de 26 dominos métal laqué qui s'allument en or en tombant, orbe « action » final, poussière dorée, cônes volumétriques, bloom. Source scène : tools/motion-engine/exemples/2026-11-29-si-alors-dominos/. Son : nappe originale reprise de defi02. Signature officielle collée telle quelle. 100 % code, zéro dépense.
+
+Source : Gollwitzer P. M. & Sheeran P., « Implementation intentions and goal achievement: a meta-analysis of effects and processes », Advances in Experimental Social Psychology 38, 2006 (94 tests indépendants, > 8 000 participants, d = 0,65).
