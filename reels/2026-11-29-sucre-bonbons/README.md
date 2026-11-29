@@ -1,0 +1,5 @@
+# Mythe ou science ? ép. 25 · Le sucre rend les enfants surexcités ? · NUTRITION · scène macro 3D « bonbons »
+
+Reel 9:16 1080×1920, 12 s, 30 i/s, H.264 + AAC, faststart, 8,5 Mo. Remplace la version particules sur fond noir (`reels/2026-11-29-mythe-sucre.mp4`, refusée au contrôle visuel du 28/11 : fond plat, silhouettes de points). Scène three.js : marbre noir veiné or, 70 bonbons laqués + 16 morceaux de sucre qui rebondissent puis se calment, deux verres (liseré or) SUCRE / ÉDULCORANT avec cubes qui tombent et poudre UV, ligne zigzag violette « ce que les parents voient » vs ligne émeraude calme « ce que fait l'enfant », arcs néon, cône volumétrique, poussière dorée. Tampon MYTHE à 1,25 s. Source scène : tools/motion-engine/exemples/2026-11-29-sucre-bonbons/. Son : nappe originale reprise. Signature officielle collée telle quelle (fichier identique à brand/). 100 % code, zéro dépense.
+
+Faits : `work-sucre/fiche-validee.md` (Wolraich JAMA 1995 ; Hoover & Milich 1994 ; OMS 2015), vérifiés à la source le 26/10/2026.
