@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8">
+<title>Cheveux après la mort — Lifestyles</title>
+<style>
+@font-face{font-family:IDBk;src:url(/engine/fonts/InterDisplay-Black.otf)}
+@font-face{font-family:IDSb;src:url(/engine/fonts/InterDisplay-SemiBold.otf)}
+@font-face{font-family:IDBd;src:url(/engine/fonts/InterDisplay-Bold.otf)}
+@font-face{font-family:IDMd;src:url(/engine/fonts/InterDisplay-Medium.otf)}
+@font-face{font-family:IMd;src:url(/engine/fonts/Inter-Medium.otf)}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#04040B}
+#gl{position:absolute;left:0;top:0;width:1080px;height:1920px}
+#vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 85% 65% at 50% 50%,rgba(4,4,12,0) 55%,rgba(4,4,12,.72) 100%)}
+.blk{position:absolute;left:60px;width:960px;opacity:0}
+.blk::before{content:'';position:absolute;inset:-50px -20px;z-index:-1;background:radial-gradient(closest-side,rgba(4,4,14,.74),rgba(4,4,14,.42) 60%,rgba(4,4,14,0))}
+.ln{display:block;text-align:center;color:#F6F4FB;white-space:nowrap;transform-origin:50% 82%;line-height:1.12;text-shadow:0 2px 12px rgba(2,2,10,.8)}
+.bk{font-family:IDBk}.sb{font-family:IDSb}.md{font-family:IDMd}.bd{font-family:IDBd}
+.go{color:#FFC14D;text-shadow:0 0 26px rgba(255,193,77,.5),0 2px 10px rgba(2,2,10,.8)}
+.em{color:#46F0A8;text-shadow:0 0 26px rgba(70,240,168,.5),0 2px 10px rgba(2,2,10,.8)}
+.ro{color:#FF7A96;text-shadow:0 0 26px rgba(255,90,122,.55),0 2px 10px rgba(2,2,10,.8)}
+.pl{display:inline-block;font-family:IMd;font-size:30px;color:#EEF0F6;padding:8px 24px;border-radius:26px;background:rgba(10,8,24,.82);border:1px solid rgba(255,255,255,.22);text-shadow:none}
+.src{position:absolute;left:540px;transform:translateX(-50%);white-space:nowrap;opacity:0}
+#pillW{position:absolute;left:0;width:1080px;top:120px;display:flex;justify-content:center;opacity:0}
+#pill{height:58px;padding:0 28px;border:2px solid #FFC14D;border-radius:32px;background:rgba(10,8,24,.82);color:#F6F4FB;font-family:IDBd;font-size:30px;letter-spacing:.12em;display:flex;align-items:center;box-shadow:0 0 18px rgba(255,193,77,.35)}
+#shb{display:inline-block;padding:14px 38px 18px;border-radius:50px;background:#FFC14D;color:#140A00;box-shadow:0 0 30px rgba(255,193,77,.6);text-shadow:none}
+#sig{position:absolute;opacity:.97;filter:drop-shadow(0 2px 8px rgba(2,2,10,.7))}
+#sim{position:absolute;left:70px;top:1800px;font-family:IMd;font-size:26px;color:rgba(236,240,248,.8);padding:3px 14px;border-radius:18px;background:rgba(10,8,24,.6)}
+.tag{position:absolute;font-family:IDBk;padding:4px 22px;border-radius:24px;background:rgba(10,8,24,.72);transform:translate(-50%,-50%);opacity:0;white-space:nowrap}
+#tA{font-size:40px;color:#FF8FA6;border:2px solid #FF4F7B;box-shadow:0 0 24px rgba(255,80,120,.45)}
+#tB{font-size:40px;color:#C8B8FF;border:2px solid #8A6BFF;box-shadow:0 0 24px rgba(138,107,255,.45)}
+#tC{font-size:40px;color:#140A00;background:#FFC14D;border:2px solid #FFE1A0;box-shadow:0 0 30px rgba(255,193,77,.7)}
+#tD{font-size:36px;color:#7CF5C2;border:2px solid #46F0A8;box-shadow:0 0 24px rgba(70,240,168,.45)}
+#stamp{position:absolute;left:540px;top:1060px;transform:translate(-50%,-50%) rotate(-9deg);font-family:IDBk;font-size:150px;letter-spacing:.06em;color:#FF5A7A;border:10px solid #FF5A7A;border-radius:26px;padding:0 40px 10px;background:rgba(20,4,12,.55);box-shadow:0 0 50px rgba(255,90,122,.55),inset 0 0 30px rgba(255,90,122,.3);text-shadow:0 0 30px rgba(255,90,122,.6);opacity:0}
+</style>
+<script type="importmap">{"imports":{"three":"/engine/vendor/three/three.module.js","three/addons/":"/engine/vendor/three/addons/"}}</script>
+</head><body>
+<div id="vig"></div>
+<div class="tag" id="tA">LA PEAU SE RÉTRACTE</div><div class="tag" id="tB">PARTIE VISIBLE</div>
+<div class="tag" id="tC">LONGUEUR RÉELLE : IDENTIQUE</div><div class="tag" id="tD">RACINES : À L'ARRÊT</div>
+<div id="texts"></div>
+<div id="stamp">MYTHE</div>
+<div id="pillW"><div id="pill">MYTHE OU SCIENCE ? · ÉP. 26</div></div>
+<div class="src" id="srcA" style="top:720px"><span class="pl">Vreeman &amp; Carroll · BMJ 2007</span></div>
+<div id="sim">Illustration 3D · non à l'échelle</div>
+<img id="sig" src="signature-officielle.png" alt="">
+<script type="module">
+import * as THREE from 'three';
+import {EffectComposer} from 'three/addons/postprocessing/EffectComposer.js';
+import {RenderPass} from 'three/addons/postprocessing/RenderPass.js';
+import {UnrealBloomPass} from 'three/addons/postprocessing/UnrealBloomPass.js';
+import {OutputPass} from 'three/addons/postprocessing/OutputPass.js';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+const RW=720,RH=1280;
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));const lin=(t,a,b)=>clamp((t-a)/(b-a));const mix=(a,b,k)=>a+(b-a)*k;
+const sm=x=>{x=clamp(x);return x*x*(3-2*x)};const eio=x=>{x=clamp(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2};
+const springE=p=>p>=1?1:(p<=0?0:1-Math.exp(-5.2*p)*Math.cos(8.6*p));const eback=x=>{x=clamp(x);const c1=1.9,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2);};
+function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+
+const r=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});
+r.setPixelRatio(1);r.setSize(RW,RH,false);r.domElement.id='gl';document.body.prepend(r.domElement);
+r.toneMapping=THREE.ACESFilmicToneMapping;r.toneMappingExposure=1.0;r.shadowMap.enabled=true;r.shadowMap.type=THREE.PCFSoftShadowMap;
+r.localClippingEnabled=true;
+const S=new THREE.Scene();S.background=new THREE.Color('#04040B');S.fog=new THREE.FogExp2('#05040C',0.05);
+const pm=new THREE.PMREMGenerator(r);S.environment=pm.fromScene(new RoomEnvironment(),0.04).texture;S.environmentIntensity=0.25;
+const cam=new THREE.PerspectiveCamera(40,RW/RH,0.02,120);
+const comp=new EffectComposer(r);comp.setPixelRatio(1);comp.setSize(RW,RH);comp.addPass(new RenderPass(S,cam));
+const bloom=new UnrealBloomPass(new THREE.Vector2(RW,RH),0.55,0.5,0.5);comp.addPass(bloom);comp.addPass(new OutputPass());
+
+/* ---------- laboratoire : sol de verre noir + grille, colonnes néon ---------- */
+function floorTex(){const c=document.createElement('canvas');c.width=1024;c.height=1024;const g=c.getContext('2d');const R=mulberry32(7);
+  g.fillStyle='#06060D';g.fillRect(0,0,1024,1024);
+  for(let i=0;i<60;i++){g.strokeStyle=`rgba(${110+R()*60},${100+R()*40},${180+R()*60},${0.03+R()*0.04})`;g.lineWidth=1+R()*2;g.beginPath();let x=R()*1024,y=R()*1024;g.moveTo(x,y);for(let k=0;k<6;k++){x+=(R()-0.5)*200;y+=(R()-0.5)*200;g.lineTo(x,y);}g.stroke();}
+  g.strokeStyle='rgba(120,100,255,.22)';g.lineWidth=2;for(let k=0;k<=8;k++){g.beginPath();g.moveTo(k*128,0);g.lineTo(k*128,1024);g.stroke();g.beginPath();g.moveTo(0,k*128);g.lineTo(1024,k*128);g.stroke();}
+  g.fillStyle='rgba(255,190,90,.5)';for(let a=0;a<=8;a++)for(let b=0;b<=8;b++){g.fillRect(a*128-3,b*128-3,6,6);}
+  const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(32,32);t.anisotropy=8;return t;}
+const floor=new THREE.Mesh(new THREE.PlaneGeometry(160,160),new THREE.MeshStandardMaterial({map:floorTex(),roughness:0.14,metalness:0.4,envMapIntensity:0.12}));
+floor.rotation.x=-Math.PI/2;floor.position.y=-0.62;floor.receiveShadow=true;S.add(floor);
+const frameM=new THREE.MeshStandardMaterial({color:'#100E1C',metalness:0.9,roughness:0.28});
+const uvM=new THREE.MeshBasicMaterial({color:new THREE.Color(0.3,0.2,1.1)});
+const goldM=new THREE.MeshBasicMaterial({color:new THREE.Color(1.6,1.0,0.3)});
+const emM=new THREE.MeshBasicMaterial({color:new THREE.Color(0.25,1.3,0.75)});
+for(let k=0;k<14;k++){const a=Math.PI*2*k/14+0.2;const R0=5.2;const x=Math.cos(a)*R0,z=Math.sin(a)*R0-1.2;const h=5;if(z>-1.5)continue;
+  const col=new THREE.Mesh(new THREE.BoxGeometry(0.3,h,0.3),frameM);col.position.set(x,h/2-0.62,z);col.rotation.y=-a;S.add(col);
+  const n=new THREE.Mesh(new THREE.BoxGeometry(0.03,h*0.9,0.03),k%4===1?goldM:uvM);n.position.set(x*0.95,h/2-0.62,z+(0.05));S.add(n);}
+/* socle de laboratoire */
+const plinth=new THREE.Mesh(new THREE.CylinderGeometry(1.0,1.08,0.5,96),new THREE.MeshPhysicalMaterial({color:'#0c0a16',metalness:0.75,roughness:0.16,clearcoat:1}));
+plinth.position.y=-0.37;plinth.castShadow=true;plinth.receiveShadow=true;S.add(plinth);
+for(const [y,rr] of [[-0.12,1.005],[-0.6,1.085]]){const rg=new THREE.Mesh(new THREE.TorusGeometry(rr,0.012,8,200),goldM);rg.rotation.x=Math.PI/2;rg.position.y=y;S.add(rg);}
+/* anneau UV flottant */
+const halo=new THREE.Mesh(new THREE.TorusGeometry(1.25,0.008,8,240),uvM);halo.rotation.x=Math.PI/2;halo.position.y=-0.05;S.add(halo);
+
+/* ---------- échantillon : derme (cylindre), peau de surface qui descend ---------- */
+const RAD=0.82,ROOT=-0.06;
+function skinTex(dry){const c=document.createElement('canvas');c.width=1024;c.height=1024;const g=c.getContext('2d');const R=mulberry32(dry?5:3);
+  const gr=g.createRadialGradient(512,512,40,512,512,560);
+  if(!dry){gr.addColorStop(0,'#b07868');gr.addColorStop(1,'#7a4a58');}else{gr.addColorStop(0,'#9c8670');gr.addColorStop(1,'#6e5a52');}
+  g.fillStyle=gr;g.fillRect(0,0,1024,1024);
+  for(let i=0;i<2600;i++){const x=R()*1024,y=R()*1024,s=1+R()*3;g.fillStyle=`rgba(${dry?60:110},${dry?40:50},${dry?35:60},${0.08+R()*0.12})`;g.beginPath();g.arc(x,y,s,0,7);g.fill();}
+  if(dry){g.lineCap='round';for(let i=0;i<70;i++){let x=R()*1024,y=R()*1024;g.strokeStyle=`rgba(30,18,16,${0.35+R()*0.35})`;g.lineWidth=1.5+R()*3;g.beginPath();g.moveTo(x,y);
+    for(let k=0;k<7;k++){x+=(R()-0.5)*120;y+=(R()-0.5)*120;g.lineTo(x,y);}g.stroke();}}
+  const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;return t;}
+const skinTop=new THREE.MeshPhysicalMaterial({map:skinTex(false),roughness:0.45,metalness:0,sheen:0.4,sheenColor:new THREE.Color('#ff9fb0'),sheenRoughness:0.5,clearcoat:0.5,clearcoatRoughness:0.25,transparent:true});
+const dryTop=new THREE.MeshStandardMaterial({map:skinTex(true),roughness:0.9,metalness:0,transparent:true,opacity:0,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2});
+const skinSide=new THREE.MeshPhysicalMaterial({color:'#b97a80',roughness:0.35,metalness:0,transmission:0,transparent:true,opacity:1,clearcoat:0.6,sheen:1,sheenColor:new THREE.Color('#ff9fb0')});
+const skinBody=new THREE.Mesh(new THREE.CylinderGeometry(RAD,RAD,1,128,1,true),skinSide);skinBody.castShadow=true;S.add(skinBody);
+const topDisk=new THREE.Mesh(new THREE.CircleGeometry(RAD,128),skinTop);topDisk.rotation.x=-Math.PI/2;topDisk.receiveShadow=true;S.add(topDisk);
+const dryDisk=new THREE.Mesh(new THREE.CircleGeometry(RAD,128),dryTop);dryDisk.rotation.x=-Math.PI/2;S.add(dryDisk);
+const lipRing=new THREE.Mesh(new THREE.TorusGeometry(RAD,0.01,8,200),emM);lipRing.rotation.x=Math.PI/2;S.add(lipRing);
+/* repère du niveau initial de la peau (ligne fantôme rose) */
+const ghost=new THREE.Mesh(new THREE.TorusGeometry(RAD+0.04,0.006,6,200),new THREE.MeshBasicMaterial({color:new THREE.Color(1.6,0.35,0.6),transparent:true,opacity:0}));ghost.rotation.x=Math.PI/2;S.add(ghost);
+const SK0=0.40,SK1=0.17;
+
+/* ---------- cheveux : instances (racine fixe, longueur fixe) ---------- */
+const NH=150;const hairGeo=new THREE.CylinderGeometry(0.0042,0.0068,1,6,10);hairGeo.translate(0,0.5,0);
+{const p=hairGeo.attributes.position;for(let i=0;i<p.count;i++){const y=p.getY(i);p.setX(i,p.getX(i)+0.14*y*y);}p.needsUpdate=true;hairGeo.computeVertexNormals();}
+const hairM=new THREE.MeshPhysicalMaterial({color:'#1c120c',roughness:0.38,metalness:0.05,sheen:0.5,sheenColor:new THREE.Color('#c08a50'),sheenRoughness:0.35,clearcoat:0.5,clearcoatRoughness:0.25});
+const hair=new THREE.InstancedMesh(hairGeo,hairM,NH);hair.castShadow=true;S.add(hair);
+const HAIR=[];{const R=mulberry32(26);let n=0;while(HAIR.length<NH&&n<5000){n++;const a=R()*Math.PI*2,rr=Math.sqrt(R())*(RAD-0.08);const x=Math.cos(a)*rr,z=Math.sin(a)*rr;
+  if(Math.abs(x-0.32)<0.07&&Math.abs(z-0.35)<0.07)continue;HAIR.push({x,z,L:0.78+R()*0.2,ry:R()*Math.PI*2,tilt:0.05+R()*0.18});}}
+const dmy=new THREE.Object3D();
+HAIR.forEach((h,i)=>{dmy.position.set(h.x,ROOT,h.z);dmy.rotation.set(0,h.ry,0);dmy.rotateZ(h.tilt);dmy.scale.set(1,h.L,1);dmy.updateMatrix();hair.setMatrixAt(i,dmy.matrix);});hair.instanceMatrix.needsUpdate=true;
+/* racines / bulbes émeraude */
+const bulbM=new THREE.MeshBasicMaterial({color:new THREE.Color(0.2,0.95,0.55),transparent:true,opacity:0});
+const bulbs=new THREE.InstancedMesh(new THREE.SphereGeometry(0.022,10,8),bulbM,NH);S.add(bulbs);
+HAIR.forEach((h,i)=>{dmy.position.set(h.x,ROOT,h.z);dmy.rotation.set(0,0,0);dmy.scale.set(1,1.5,1);dmy.updateMatrix();bulbs.setMatrixAt(i,dmy.matrix);});bulbs.instanceMatrix.needsUpdate=true;
+/* cheveu témoin doré + règle */
+const HX=0.32,HZ=0.35,HL=0.9;
+const witness=new THREE.Mesh(new THREE.CylinderGeometry(0.006,0.008,HL,8),new THREE.MeshStandardMaterial({color:'#3a2410',emissive:new THREE.Color('#ff9a20'),emissiveIntensity:0,roughness:0.3}));witness.position.set(HX,ROOT+HL/2,HZ);S.add(witness);
+const ruler=new THREE.Group();ruler.position.set(HX+0.09,ROOT,HZ+0.02);S.add(ruler);
+const rBar=new THREE.Mesh(new THREE.BoxGeometry(0.012,HL,0.012),new THREE.MeshBasicMaterial({color:new THREE.Color(1.15,0.75,0.22),transparent:true,opacity:0}));rBar.position.y=HL/2;ruler.add(rBar);
+const ticks=[];for(let k=0;k<=10;k++){const tk=new THREE.Mesh(new THREE.BoxGeometry(k%5===0?0.07:0.04,0.006,0.006),rBar.material);tk.position.set(0.0,HL*k/10,0);ruler.add(tk);ticks.push(tk);}
+/* plan de coupe (clipping) pour la vue en coupe */
+const clipP=new THREE.Plane(new THREE.Vector3(0,0,-1),10);
+skinSide.clippingPlanes=[clipP];skinTop.clippingPlanes=[clipP];dryTop.clippingPlanes=[clipP];skinSide.side=THREE.DoubleSide;
+const capM=new THREE.MeshPhysicalMaterial({color:'#7a3a4c',roughness:0.5,transparent:true,opacity:0,emissive:new THREE.Color('#3a0c22'),emissiveIntensity:0.6,side:THREE.DoubleSide});
+const cutFace=new THREE.Mesh(new THREE.PlaneGeometry(RAD*2,1),capM);S.add(cutFace);
+
+/* poussière */
+const NP=520;const pG=new THREE.BufferGeometry();const pP=new Float32Array(NP*3),pK=new Float32Array(NP);const PU=[];{const R=mulberry32(12);for(let i=0;i<NP;i++){PU.push([(R()*2-1)*5,R()*4-0.6,3-R()*10,R(),R()]);}}
+pG.setAttribute('position',new THREE.BufferAttribute(pP,3));pG.setAttribute('aK',new THREE.BufferAttribute(pK,1));
+const pM=new THREE.ShaderMaterial({transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,uniforms:{uH:{value:RH}},
+  vertexShader:`attribute float aK;varying float vK;uniform float uH;void main(){vK=aK;vec4 mv=modelViewMatrix*vec4(position,1.);gl_Position=projectionMatrix*mv;gl_PointSize=clamp(uH*0.005/(-mv.z)*(1.+aK*3.),2.,36.);}`,
+  fragmentShader:`varying float vK;void main(){float d=length(gl_PointCoord-.5);float a=smoothstep(.5,0.,d);gl_FragColor=vec4(mix(vec3(0.5,0.4,1.2),vec3(1.4,0.95,0.35),vK)*a*(0.3+0.9*vK),1.);}`});
+const dust=new THREE.Points(pG,pM);dust.frustumCulled=false;S.add(dust);
+/* micro-éclats de dessèchement (évaporation) */
+const NE=260;const eG=new THREE.BufferGeometry();const eP=new Float32Array(NE*3),eK=new Float32Array(NE);const EU=[];{const R=mulberry32(44);for(let i=0;i<NE;i++){const a=R()*6.283,rr=Math.sqrt(R())*RAD;EU.push([Math.cos(a)*rr,Math.sin(a)*rr,R(),R()]);}}
+eG.setAttribute('position',new THREE.BufferAttribute(eP,3));eG.setAttribute('aK',new THREE.BufferAttribute(eK,1));
+const eM=new THREE.ShaderMaterial({transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,uniforms:{uH:{value:RH}},
+  vertexShader:`attribute float aK;varying float vK;uniform float uH;void main(){vK=aK;vec4 mv=modelViewMatrix*vec4(position,1.);gl_Position=projectionMatrix*mv;gl_PointSize=clamp(uH*0.007/(-mv.z),2.,30.);}`,
+  fragmentShader:`varying float vK;void main(){float d=length(gl_PointCoord-.5);float a=smoothstep(.5,0.,d);gl_FragColor=vec4(vec3(0.6,0.75,1.5)*a*vK,1.);}`});
+const evap=new THREE.Points(eG,eM);evap.frustumCulled=false;S.add(evap);
+
+/* lumières */
+S.add(new THREE.HemisphereLight('#5b48ff','#120a06',0.18));
+const key=new THREE.SpotLight('#ffe8cc',8,30,0.42,0.6,1.3);key.position.set(0.8,6,2.4);key.target.position.set(0,0.2,0);key.castShadow=true;key.shadow.mapSize.set(1024,1024);key.shadow.bias=-0.0005;S.add(key,key.target);
+const rim=new THREE.SpotLight('#8a6bff',22,14,0.5,0.7,1.4);rim.position.set(-2.4,2.2,-2.6);rim.target.position.set(0,0.4,0);S.add(rim,rim.target);
+const goldL=new THREE.PointLight('#ffb040',0,4,1.6);goldL.position.set(HX+0.25,0.6,HZ+0.4);S.add(goldL);
+const emL=new THREE.PointLight('#46f0a8',0,4,1.5);emL.position.set(0,0.05,1.2);S.add(emL);
+const cone=new THREE.Mesh(new THREE.ConeGeometry(1.15,6,64,1,true),new THREE.ShaderMaterial({transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,side:THREE.DoubleSide,
+  uniforms:{uC:{value:new THREE.Color('#ffe6c0')},uI:{value:0.02}},vertexShader:`varying float vY;varying vec3 vN;varying vec3 vV;void main(){vY=position.y;vN=normalize(normalMatrix*normal);vec4 mv=modelViewMatrix*vec4(position,1.);vV=normalize(-mv.xyz);gl_Position=projectionMatrix*mv;}`,
+  fragmentShader:`uniform vec3 uC;uniform float uI;varying float vY;varying vec3 vN;varying vec3 vV;void main(){float f=pow(abs(dot(vN,vV)),2.0);float h=smoothstep(-3.,3.,vY);gl_FragColor=vec4(uC*uI*f*h,1.);}`}));
+cone.position.set(0,3.2,0);S.add(cone);
+
+const T_DRY=[3.2,6.0],T_CUT=[6.0,7.0],T_MYTH=8.0;
+function skinLevel(t){return mix(SK0,SK1,eio(lin(t,T_DRY[0],T_DRY[1])));}
+function stateScene(t){
+  const sy=skinLevel(t);const h=sy-(-0.12);
+  skinBody.scale.y=h;skinBody.position.y=-0.12+h/2;topDisk.position.y=sy;dryDisk.position.y=sy+0.0015;lipRing.position.y=sy;
+  const shr=1-0.035*eio(lin(t,T_DRY[0],T_DRY[1]));skinBody.scale.x=skinBody.scale.z=shr;topDisk.scale.setScalar(shr);dryDisk.scale.setScalar(shr);lipRing.scale.setScalar(shr);
+  const dk=sm(lin(t,T_DRY[0]+0.3,T_DRY[1]));dryTop.opacity=0.92*dk;
+  skinSide.color.setRGB(mix(0.73,0.5,dk),mix(0.48,0.4,dk),mix(0.5,0.36,dk));
+  ghost.position.y=SK0;ghost.material.opacity=0.95*sm(lin(t,3.6,4.2))*(1-lin(t,11.4,12));
+  // vue en coupe
+  clipP.constant=10;
+  capM.opacity=0.0;cutFace.visible=false;
+  bulbM.opacity=sm(lin(t,6.6,7.3));emL.intensity=1.2*bulbM.opacity;
+  const xr=sm(lin(t,6.1,6.9))*(1-0.5*sm(lin(t,10.5,11.5)));skinSide.opacity=1-0.68*xr;skinTop.opacity=1-0.6*xr;dryTop.opacity*=1-0.6*xr;skinSide.depthWrite=xr<0.05;skinTop.depthWrite=xr<0.05;
+  // cheveu témoin + règle
+  const wg=sm(lin(t,6.2,6.8));witness.material.emissiveIntensity=0.7*wg;goldL.intensity=1.5*wg;
+  const rr=sm(lin(t,6.4,7.2));rBar.material.opacity=rr;rBar.scale.y=Math.max(0.001,rr);rBar.position.y=HL*rr/2;ticks.forEach((tk,k)=>{tk.visible=rr>k/10;});
+  // évaporation pendant le dessèchement
+  const ev=sm(lin(t,3.3,3.8))*(1-sm(lin(t,6.2,7)));
+  for(let i=0;i<NE;i++){const [x,z,q,w]=EU[i];const u=((t*0.35+q)%1);eP[i*3]=x*shr+0.05*Math.sin(t+q*10);eP[i*3+1]=sy+u*0.9;eP[i*3+2]=z*shr;eK[i]=ev*(1-u)*(0.4+0.6*w);}
+  eG.attributes.position.needsUpdate=true;eG.attributes.aK.needsUpdate=true;
+  for(let i=0;i<NP;i++){const [x,y,z,q,w]=PU[i];pP[i*3]=x+0.15*Math.sin(t*0.4+q*9);pP[i*3+1]=-0.6+((y+0.6+t*0.07*(0.3+w))%4);pP[i*3+2]=z;pK[i]=0.15+0.35*q;}
+  pG.attributes.position.needsUpdate=true;pG.attributes.aK.needsUpdate=true;
+  halo.rotation.z=t*0.2;halo.position.y=-0.02+0.03*Math.sin(t*1.3);
+  bloom.strength=0.55+0.35*Math.exp(-Math.max(0,t-T_MYTH)*2.5)*(t>T_MYTH?1:0);
+}
+/* caméra : macro dans les cheveux → recul de profil (coupe) → orbite haute */
+function camAt(t){let P,L;
+  if(t<3.2){const k=sm(lin(t,0,3.2));P=new THREE.Vector3(mix(0.5,0.42,k),mix(1.05,1.15,k),mix(1.25,1.45,k));L=new THREE.Vector3(mix(0.12,0.1,k),mix(0.78,0.78,k),0);}
+  else if(t<6.0){const k=eio(lin(t,3.2,5.8));P=new THREE.Vector3(mix(0.42,0.6,k),mix(1.15,1.2,k),mix(1.45,2.2,k));L=new THREE.Vector3(mix(0.1,0.08,k),mix(0.78,0.82,k),0);}
+  else if(t<8.6){const k=eio(lin(t,6.0,7.6));P=new THREE.Vector3(mix(0.6,0.75,k),mix(1.2,0.95,k),mix(2.2,2.5,k));L=new THREE.Vector3(mix(0.08,0.2,k),mix(0.82,0.85,k),mix(0,0.1,k));}
+  else{const k=sm(lin(t,8.6,12.6));P=new THREE.Vector3(mix(0.75,-0.5,k),mix(0.95,1.35,k),mix(2.5,2.6,k));L=new THREE.Vector3(mix(0.2,0.0,k),mix(0.85,0.85,k),mix(0.1,0,k));}
+  cam.position.copy(P);cam.lookAt(L);}
+/* ---------- textes ---------- */
+const BL=[
+ {a:0,z:3.2,y:230,stg:0.3,L:[['bk','font-size:84px','Les cheveux poussent'],['bk','font-size:84px','<span class="ro">après la mort</span>&#8239;?'],['sb','font-size:52px','Ce que tu vois est une <span class="go">illusion.</span>']]},
+ {a:3.2,z:6.2,y:210,stg:0.3,L:[['sb','font-size:52px','Après la mort, le corps se dessèche.'],['bk','font-size:84px','La peau <span class="ro">se rétracte</span>…'],['bk','font-size:84px','le poil <span class="go">dépasse plus.</span>']]},
+ {a:6.2,z:8.9,y:200,stg:0.3,L:[['bd','font-size:50px','Pousser demande des cellules vivantes'],['bd','font-size:50px','et une régulation hormonale&#8239;:'],['bk','font-size:80px','<span class="em">tout s\'arrête.</span>']]},
+ {a:8.9,z:12.6,y:200,stg:0.25,L:[['bk','font-size:84px','Ils ne poussent pas.'],['bk','font-size:84px','<span class="go">La peau recule.</span>'],['sb','font-size:46px','Même illusion pour les ongles.']]},
+ {a:10.0,z:12.6,y:640,btn:1,L:[['bd','font-size:34px','<span id="shb">Envoie-le à qui y croit encore</span>']]},
+];
+const TX=document.getElementById('texts');
+BL.forEach(b=>{const d=document.createElement('div');d.className='blk';d.style.top=b.y+'px';b.el=d;b.lines=[];
+  b.L.forEach(([cls,css,html])=>{const ln=document.createElement('div');ln.className='ln '+cls;ln.style.cssText=css;ln.innerHTML=html;d.appendChild(ln);b.lines.push(ln);});TX.appendChild(d);});
+const $=id=>document.getElementById(id);
+const v3=new THREE.Vector3();
+function tagAt(id,x,y,z,o){cam.updateMatrixWorld();v3.set(x,y,z).project(cam);const e=$(id);const w=e.offsetWidth/2+20;let px=(v3.x+1)/2*1080;px=clamp(px,w,1080-w);e.style.left=px+'px';e.style.top=clamp((1-v3.y)/2*1920,760,1700)+'px';e.style.opacity=o.toFixed(3);}
+function styleText(t){
+  for(const b of BL){const el=b.el;if(t<b.a-0.02||t>b.z+0.02){el.style.opacity=0;continue;}el.style.opacity=1;
+    b.lines.forEach((L,li)=>{let op=1,sx=1,sy=1;const la=b.a+li*(b.stg||0.12);
+      if(b.btn){const k=lin(t,b.a,b.a+0.32);sx=sy=mix(0.6,1,eback(k))*(1+0.03*Math.sin(Math.max(0,t-b.a-0.5)*6));op=lin(t,b.a,b.a+0.06);}
+      else if(t<la)op=0;else if(t<la+0.6){const p=lin(t,la,la+0.28);const e=springE(p);sy=mix(1.45,1,e);sx=mix(0.94,1,e);op=lin(p,0,0.3);}
+      if(t>b.z-0.22&&b.z<12.5){const p=lin(t,b.z-0.22,b.z);op*=1-p;sy*=mix(1,0.6,p);}
+      L.style.opacity=op.toFixed(3);L.style.transform=`scale(${sx.toFixed(4)},${sy.toFixed(4)})`;});}
+  if(t<0.6){BL[0].lines.forEach(L=>{L.style.opacity=1;L.style.transform='none';});}
+  const so=(id,a,z)=>{$(id).style.opacity=(lin(t,a,a+0.2)*(1-lin(t,z-0.22,z))).toFixed(3);};so('srcA',6.5,8.9);
+  $('pillW').style.opacity=(1-lin(t,2.9,3.15)).toFixed(3);
+  const sy=skinLevel(t);
+  tagAt('tA',-0.55,sy+0.02,0.6,lin(t,3.5,3.9)*(1-lin(t,5.9,6.2)));
+  tagAt('tB',0.45,sy+0.45,0.5,lin(t,4.3,4.7)*(1-lin(t,5.9,6.2)));
+  tagAt('tC',HX-0.1,ROOT+HL+0.12,HZ,lin(t,6.9,7.3)*(1-lin(t,8.7,8.95)));
+  tagAt('tD',-0.15,ROOT-0.02,0.4,lin(t,7.1,7.5)*(1-lin(t,8.7,8.95)));
+  const sk=lin(t,T_MYTH,T_MYTH+0.3);const st=$('stamp');st.style.opacity=(sk*(1-lin(t,9.2,9.5))).toFixed(3);
+  st.style.transform=`translate(-50%,-50%) rotate(-9deg) scale(${mix(1.8,1,eback(sk)).toFixed(3)})`;
+  const g=eio(lin(t,10.0,10.6));const w=260+220*g,h=w*379/1160;const top=1540-h;const s=$('sig');s.style.width=w+'px';s.style.left=(960-w)+'px';s.style.top=top+'px';
+}
+window.renderAt=(t)=>{camAt(t);stateScene(t);styleText(t);comp.render();};
+window.sceneReady=(async()=>{for(const f of ['IDBk','IDSb','IDBd','IDMd','IMd'])await document.fonts.load(`100px ${f}`);await document.fonts.ready;
+  for(const b of BL){b.el.style.opacity=1;for(const L of b.lines){L.style.opacity=1;L.style.transform='none';const rg=document.createRange();rg.selectNodeContents(L);const bb=rg.getBoundingClientRect();
+    if(bb.left<62||bb.right>1018)console.warn('trop large',Math.round(bb.left),Math.round(bb.right),L.textContent);}b.el.style.opacity=0;}
+  window.renderAt(0);})();
+</script></body></html>

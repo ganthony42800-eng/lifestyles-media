@@ -1,0 +1,6 @@
+# Reel — 30/11 20:00 · Mythe ou science ? ép. 26 : les cheveux poussent après la mort ? · SCIENCE/CURIOSITÉS
+
+`reel.mp4` : 1080×1920, 12,6 s, H.264 CRF 22 + AAC (loudnorm −16 LUFS), faststart, 7,7 Mo. Scène three.js originale `tools/motion-engine/exemples/2026-11-30-cheveux-mort/` : laboratoire (sol de verre noir à grille dorée, colonnes néon UV, cône volumétrique), échantillon de peau sur socle doré, 150 cheveux instanciés à racine et longueur fixes ; la peau se dessèche (texture craquelée, évaporation) et descend sous un anneau fantôme rose (niveau initial) → la partie visible s'allonge ; puis peau translucide : racines émeraude « à l'arrêt », cheveu témoin doré + règle « LONGUEUR RÉELLE : IDENTIQUE », tampon MYTHE à 8,0 s. Son original. Signature officielle copiée (cmp OK).
+QC check_reel.py 91/100 GO (alerte zone sûre = standard maison). 4 itérations sur images clés (caméra trop basse, cheveux en bâtons, horizon gris du sol, bloom saturé).
+Source lue ce run : Vreeman & Carroll, BMJ 2007;335:1288 (copie IUPUI ScholarWorks) — explication dessèchement/rétraction, citation Maples, régulation hormonale. Article de vulgarisation non systématique (signalé en nuance).
+Promesse ép. 26 (annoncée dans l'ép. 25 du 29/11) tenue.
