@@ -1,0 +1,5 @@
+# Reel — 30/11 16:00 · Ta volonté n'est pas une batterie (Vohs et al. 2021) · FORCE MENTALE (format Mythe ou science)
+
+`reel.mp4` : 1080×1920, 13,1 s, H.264 CRF 22 + AAC (loudnorm −16 LUFS), faststart, 5,4 Mo. Scène three.js originale `tools/motion-engine/exemples/2026-11-30-volonte-batterie/` : batterie de verre sur socle doré dans une rotonde néon (sol de pierre noire réfléchissant à cercles concentriques, piliers UV/or, cônes volumétriques), liquide d'énergie émeraude qui se vide (→ 12 %, rouge corail) puis se recharge (≈ 97 %), boîtier qui se dissout en éclats et libère une colonne de lumière émeraude. Jauge VOLONTÉ en direct. Son original (bourdon qui descend/remonte, arpèges, éclats). Signature officielle copiée (cmp OK).
+QC check_reel.py 91/100 GO (alertes maison : durée courte voulue, zone sûre). 4 itérations sur images clés (surexposition, pilier masquant le sujet, sol transparent assombrissant le liquide, anneaux sur le texte).
+Faits lus ce run dans le PDF de l'article (résumé) : k = 36 labos, N = 3 531, effet confirmatoire non significatif d = 0,06 ; Hagger et al. 2016 cité à 0,04.
