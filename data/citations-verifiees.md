@@ -71,6 +71,7 @@ Règle : une citation n'entre ici qu'avec une source primaire datée (lettre, li
 | 2026-11-26 | Pas paresseux. Entraîné au confort. Ça se réentraîne. | Mental / conditionnement (story animée du soir) |
 | 2026-11-27 | Tu ne manques pas de temps. Tu manques d'un non. | Focus / conditionnement (story animée du soir) |
 | 2026-11-28 | N'attends pas l'envie. Commence. Elle arrive en route. | Action / conditionnement (story animée du soir) |
+| 2026-11-30 | Ta discipline ne se voit pas aujourd'hui. Elle se voit dans six mois. | Constance / conditionnement (story animée du soir) |
 
 ## Réserve (à vérifier à la source avant usage)
 - « Soyez patient envers tout ce qui n'est pas résolu dans votre cœur… Vivez maintenant les questions » (Rilke, lettre à F. X. Kappus, 1903, Lettres à un jeune poète) : année confirmée (The Marginalian), date et lieu de la lettre non relus le 19/11 → relire le texte allemand avant usage
