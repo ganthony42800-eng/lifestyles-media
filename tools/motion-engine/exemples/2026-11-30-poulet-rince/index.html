@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8">
+<title>Poulet rincé — Lifestyles</title>
+<style>
+@font-face{font-family:IDBk;src:url(/engine/fonts/InterDisplay-Black.otf)}
+@font-face{font-family:IDSb;src:url(/engine/fonts/InterDisplay-SemiBold.otf)}
+@font-face{font-family:IDBd;src:url(/engine/fonts/InterDisplay-Bold.otf)}
+@font-face{font-family:IDMd;src:url(/engine/fonts/InterDisplay-Medium.otf)}
+@font-face{font-family:IMd;src:url(/engine/fonts/Inter-Medium.otf)}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#04040C}
+#gl{position:absolute;left:0;top:0;width:1080px;height:1920px}
+#vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 85% 65% at 50% 58%,rgba(4,4,12,0) 55%,rgba(4,4,12,.7) 100%)}
+.blk{position:absolute;left:60px;width:960px;opacity:0}
+.blk::before{content:'';position:absolute;inset:-50px -20px;z-index:-1;background:radial-gradient(closest-side,rgba(4,4,14,.82),rgba(4,4,14,.48) 60%,rgba(4,4,14,0))}
+.ln{display:block;text-align:center;color:#F4F7FB;white-space:nowrap;transform-origin:50% 82%;line-height:1.12;text-shadow:0 2px 12px rgba(2,2,10,.8)}
+.bk{font-family:IDBk}.sb{font-family:IDSb}.md{font-family:IDMd}.bd{font-family:IDBd}
+.go{color:#FFC14D;text-shadow:0 0 26px rgba(255,193,77,.5),0 2px 10px rgba(2,2,10,.8)}
+.rd{color:#FF5A7A;text-shadow:0 0 26px rgba(255,60,110,.55),0 2px 10px rgba(2,2,10,.8)}
+.em{color:#46F0A8;text-shadow:0 0 26px rgba(70,240,168,.5),0 2px 10px rgba(2,2,10,.8)}
+.pl{display:inline-block;font-family:IMd;font-size:30px;color:#EEF0F6;padding:8px 24px;border-radius:26px;background:rgba(8,10,24,.82);border:1px solid rgba(255,255,255,.22);text-shadow:none}
+.src{position:absolute;left:540px;top:1600px;transform:translateX(-50%);white-space:nowrap;opacity:0}
+#pillW{position:absolute;left:0;width:1080px;top:120px;display:flex;justify-content:center;opacity:0}
+#pill{height:58px;padding:0 28px;border:2px solid #46F0A8;border-radius:32px;background:rgba(8,10,24,.82);color:#F4F7FB;font-family:IDBd;font-size:30px;letter-spacing:.12em;display:flex;align-items:center;box-shadow:0 0 18px rgba(70,240,168,.3)}
+#temp{position:absolute;left:540px;top:560px;transform:translateX(-50%);white-space:nowrap;opacity:0;font-family:IDBd;font-size:44px;color:#F4F7FB;padding:10px 32px;border-radius:30px;background:rgba(8,10,24,.84);border:2px solid #FFC14D}
+#shb{display:inline-block;padding:14px 38px 18px;border-radius:50px;background:#46F0A8;color:#03140C;box-shadow:0 0 30px rgba(70,240,168,.55);text-shadow:none}
+#sig{position:absolute;opacity:.97;filter:drop-shadow(0 2px 8px rgba(2,2,10,.7))}
+#sim{position:absolute;left:70px;top:1720px;font-family:IMd;font-size:26px;color:rgba(236,240,248,.8);padding:3px 14px;border-radius:18px;background:rgba(8,10,24,.6);opacity:0}
+</style>
+<script type="importmap">{"imports":{"three":"/engine/vendor/three/three.module.js","three/addons/":"/engine/vendor/three/addons/"}}</script>
+</head><body>
+<div id="vig"></div>
+<div id="texts"></div>
+<div id="pillW"><div id="pill">NUTRITION · CUISINE</div></div>
+<div class="src" id="srcA"><span class="pl">USDA · étude observationnelle · 2019</span></div>
+<div id="temp">Cuisson à cœur <span class="go">74 °C</span></div>
+<div id="sim">Illustration 3D · bactéries invisibles à l’œil nu</div>
+<img id="sig" src="signature-officielle.png" alt="">
+<script type="module">
+import * as THREE from 'three';
+import {EffectComposer} from 'three/addons/postprocessing/EffectComposer.js';
+import {RenderPass} from 'three/addons/postprocessing/RenderPass.js';
+import {UnrealBloomPass} from 'three/addons/postprocessing/UnrealBloomPass.js';
+import {OutputPass} from 'three/addons/postprocessing/OutputPass.js';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
+const RW=720,RH=1280,DUR=13;
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));const lin=(t,a,b)=>clamp((t-a)/(b-a));const mix=(a,b,k)=>a+(b-a)*k;
+const sm=x=>{x=clamp(x);return x*x*(3-2*x)};const eio=x=>{x=clamp(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2};
+const springE=p=>p>=1?1:(p<=0?0:1-Math.exp(-5.2*p)*Math.cos(8.6*p));const eback=x=>{x=clamp(x);const c1=1.9,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2);};
+function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+
+const r=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});
+r.setPixelRatio(1);r.setSize(RW,RH,false);r.domElement.id='gl';document.body.prepend(r.domElement);
+r.toneMapping=THREE.ACESFilmicToneMapping;r.toneMappingExposure=1.0;
+const S=new THREE.Scene();S.background=new THREE.Color('#04040C');S.fog=new THREE.FogExp2('#05040E',0.08);
+const pm=new THREE.PMREMGenerator(r);S.environment=pm.fromScene(new RoomEnvironment(),0.04).texture;S.environmentIntensity=0.28;
+const cam=new THREE.PerspectiveCamera(44,RW/RH,0.03,60);
+const comp=new EffectComposer(r);comp.setPixelRatio(1);comp.setSize(RW,RH);comp.addPass(new RenderPass(S,cam));
+const bloom=new UnrealBloomPass(new THREE.Vector2(RW,RH),0.42,0.4,0.9);comp.addPass(bloom);comp.addPass(new OutputPass());
+
+const TOP=0.9, BOT=0.66, SX=0.42, SZ=0.28; // plan de travail, fond d'évier, demi-largeurs du bac
+/* marbre noir veiné or */
+function marbleTex(){const c=document.createElement('canvas');c.width=1024;c.height=1024;const g=c.getContext('2d');const R=mulberry32(31);
+  g.fillStyle='#0a0910';g.fillRect(0,0,1024,1024);
+  for(let i=0;i<9000;i++){g.fillStyle=`rgba(${120+R()*80},${110+R()*70},${150+R()*80},${0.02+R()*0.03})`;g.fillRect(R()*1024,R()*1024,2,2);}
+  for(let v=0;v<14;v++){g.beginPath();let x=R()*1024,y=0;g.moveTo(x,y);g.lineWidth=0.6+R()*2.2;g.strokeStyle=v%4===0?`rgba(255,196,90,${0.25+R()*0.25})`:`rgba(200,190,230,${0.08+R()*0.12})`;
+    while(y<1024){x+=(R()-0.5)*70;y+=20+R()*40;g.lineTo(x,y);}g.stroke();}
+  const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;t.wrapS=t.wrapT=THREE.RepeatWrapping;return t;}
+const mTex=marbleTex();
+const marbleM=new THREE.MeshPhysicalMaterial({map:mTex,roughness:0.14,metalness:0.1,clearcoat:1,clearcoatRoughness:0.05,envMapIntensity:0.22});
+function slab(x0,x1,z0,z1){const w=x1-x0,d=z1-z0;const m=new THREE.Mesh(new THREE.BoxGeometry(w,0.06,d),marbleM);m.position.set((x0+x1)/2,TOP-0.03,(z0+z1)/2);S.add(m);}
+slab(-2.2,-SX,-0.8,0.7);slab(SX,2.2,-0.8,0.7);slab(-SX,SX,-0.8,-SZ);slab(-SX,SX,SZ,0.7);
+// néon or sous le chant du plan
+const goldM=new THREE.MeshBasicMaterial({color:new THREE.Color(1.4,0.9,0.28)});
+const edge=new THREE.Mesh(new THREE.BoxGeometry(4.4,0.008,0.008),goldM);edge.position.set(0,TOP-0.066,0.705);S.add(edge);
+const front=new THREE.Mesh(new THREE.BoxGeometry(4.4,0.9,0.05),new THREE.MeshPhysicalMaterial({color:'#0d0b1a',metalness:0.7,roughness:0.25,clearcoat:1}));front.position.set(0,TOP-0.52,0.69);S.add(front);
+/* bac inox brossé */
+function brushTex(){const c=document.createElement('canvas');c.width=512;c.height=512;const g=c.getContext('2d');const R=mulberry32(4);g.fillStyle='#8a8f9c';g.fillRect(0,0,512,512);
+  for(let i=0;i<1400;i++){g.strokeStyle=`rgba(${R()>0.5?255:40},${R()>0.5?255:40},${R()>0.5?255:60},${0.03+R()*0.05})`;g.beginPath();const y=R()*512;g.moveTo(0,y);g.lineTo(512,y+(R()-0.5)*4);g.stroke();}
+  const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t;}
+const steelM=new THREE.MeshPhysicalMaterial({map:brushTex(),color:'#9aa0b4',metalness:1,roughness:0.28,envMapIntensity:1.1,clearcoat:0.3});
+const D=TOP-BOT;
+const bb=new THREE.Mesh(new THREE.BoxGeometry(SX*2,0.01,SZ*2),steelM);bb.position.set(0,BOT,0);S.add(bb);
+for(const [w,d,x,z] of [[SX*2,0.01,0,-SZ],[SX*2,0.01,0,SZ],[0.01,SZ*2,-SX,0],[0.01,SZ*2,SX,0]]){const m=new THREE.Mesh(new THREE.BoxGeometry(w,D,d),steelM);m.position.set(x,BOT+D/2,z);S.add(m);}
+const drain=new THREE.Mesh(new THREE.TorusGeometry(0.045,0.008,10,40),steelM);drain.rotation.x=Math.PI/2;drain.position.set(0.18,BOT+0.008,0.06);S.add(drain);
+/* robinet doré */
+const tapM=new THREE.MeshPhysicalMaterial({color:'#c8932e',metalness:1,roughness:0.12,clearcoat:1,envMapIntensity:1.4});
+const tapG=new THREE.Group();tapG.position.set(0,TOP,-SZ-0.1);S.add(tapG);
+const col=new THREE.Mesh(new THREE.CylinderGeometry(0.028,0.034,0.36,32),tapM);col.position.y=0.18;tapG.add(col);
+const arc=new THREE.Mesh(new THREE.TorusGeometry(0.16,0.022,20,60,Math.PI),tapM);arc.rotation.y=Math.PI/2;arc.position.set(0,0.36,0.16);tapG.add(arc);
+const spout=new THREE.Mesh(new THREE.CylinderGeometry(0.022,0.026,0.07,24),tapM);spout.position.set(0,0.33,0.32);tapG.add(spout);
+const SPOUT=new THREE.Vector3(0,TOP+0.295,-SZ-0.1+0.32);
+/* planche + carreaux muraux */
+function tileTex(){const c=document.createElement('canvas');c.width=1024;c.height=1024;const g=c.getContext('2d');g.fillStyle='#0b0a16';g.fillRect(0,0,1024,1024);const R=mulberry32(9);
+  for(let y=0;y<1024;y+=128)for(let x=0;x<1024;x+=256){const o=(y/128)%2?128:0;g.fillStyle=`rgb(${14+R()*8},${12+R()*8},${30+R()*14})`;g.fillRect((x+o)%1024+4,y+4,248,120);}
+  const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(2,1.4);return t;}
+const wall=new THREE.Mesh(new THREE.PlaneGeometry(5,2.4),new THREE.MeshPhysicalMaterial({map:tileTex(),roughness:0.2,metalness:0.2,clearcoat:1}));wall.position.set(0,TOP+1.1,-0.8);S.add(wall);
+const uvStrip=new THREE.Mesh(new THREE.BoxGeometry(4.4,0.012,0.012),new THREE.MeshBasicMaterial({color:new THREE.Color(0.55,0.35,1.5)}));uvStrip.position.set(0,TOP+0.62,-0.79);S.add(uvStrip);
+const board=new THREE.Mesh(new RoundedBoxGeometry(0.5,0.035,0.34,4,0.012),new THREE.MeshPhysicalMaterial({color:'#3a2412',roughness:0.5,clearcoat:0.6}));board.position.set(-0.85,TOP+0.018,0.12);board.rotation.y=0.25;S.add(board);
+const knife=new THREE.Mesh(new THREE.BoxGeometry(0.34,0.004,0.035),steelM);knife.position.set(-0.85,TOP+0.04,0.1);knife.rotation.y=0.6;S.add(knife);
+
+/* poulet cru (stylisé) */
+const chick=new THREE.Group();chick.position.set(0,BOT+0.085,0.0);S.add(chick);
+const rawM=new THREE.MeshPhysicalMaterial({color:'#e9b7a2',roughness:0.42,clearcoat:0.7,clearcoatRoughness:0.2,sheen:0.35,sheenColor:new THREE.Color('#ffc0b0'),sheenRoughness:0.5,emissive:'#3a1410',emissiveIntensity:0.06,envMapIntensity:0.5});
+const bodyG=new THREE.SphereGeometry(1,80,60);{const p=bodyG.attributes.position;for(let i=0;i<p.count;i++){const x=p.getX(i),y=p.getY(i),z=p.getZ(i);
+  let k=1+0.05*Math.sin(x*7+z*5)+0.03*Math.sin(y*11+x*3);if(y>0.3)k*=1+0.12*Math.exp(-Math.pow(x/0.35,2))*(y-0.3); // bréchet
+  if(y<-0.5)k*=0.92;p.setXYZ(i,x*k*0.19,y*k*0.12,z*k*0.15);}bodyG.computeVertexNormals();}
+const body=new THREE.Mesh(bodyG,rawM);chick.add(body);
+function drum(side){const g=new THREE.Group();const thigh=new THREE.Mesh(new THREE.SphereGeometry(0.07,40,30),rawM);thigh.scale.set(1.25,0.9,1);g.add(thigh);
+  const leg=new THREE.Mesh(new THREE.CapsuleGeometry(0.03,0.09,8,20),rawM);leg.rotation.z=Math.PI/2*0.7*side;leg.position.set(0.075*side,0.03,0.0);g.add(leg);
+  const bone=new THREE.Mesh(new THREE.SphereGeometry(0.022,20,16),new THREE.MeshPhysicalMaterial({color:'#f2e6da',roughness:0.3,clearcoat:1}));bone.position.set(0.12*side,0.065,0);g.add(bone);
+  g.position.set(0.13*side,0.0,0.09);g.rotation.y=-0.5*side;return g;}
+chick.add(drum(1),drum(-1));
+const wingL=new THREE.Mesh(new THREE.CapsuleGeometry(0.03,0.1,8,20),rawM);wingL.position.set(0.17,0.02,-0.06);wingL.rotation.set(0,0.6,1.2);chick.add(wingL);
+const wingR=wingL.clone();wingR.position.x=-0.17;wingR.rotation.set(0,-0.6,-1.2);chick.add(wingR);
+const CHICK_TOP=new THREE.Vector3(0,BOT+0.085+0.13,0.0);
+/* filet d'eau (cylindre + shader défilant) */
+const streamM=new THREE.ShaderMaterial({transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,uniforms:{uT:{value:0},uK:{value:1}},
+  vertexShader:`varying vec2 vU;varying vec3 vN;varying vec3 vV;void main(){vU=uv;vN=normalize(normalMatrix*normal);vec4 mv=modelViewMatrix*vec4(position,1.);vV=normalize(-mv.xyz);gl_Position=projectionMatrix*mv;}`,
+  fragmentShader:`varying vec2 vU;varying vec3 vN;varying vec3 vV;uniform float uT;uniform float uK;void main(){float f=1.-abs(dot(vN,vV));float s=0.55+0.45*sin(vU.y*90.+uT*40.+vU.x*6.283*2.);vec3 c=vec3(0.45,0.75,1.2)*(0.35+0.9*f*f)*s;gl_FragColor=vec4(c*uK*0.55,1.);}`});
+const SLEN=SPOUT.y-CHICK_TOP.y;const stream=new THREE.Mesh(new THREE.CylinderGeometry(0.011,0.016,SLEN,24,1,true),streamM);stream.position.set(0,CHICK_TOP.y+SLEN/2,SPOUT.z);S.add(stream);
+/* saladier de verre + laitue */
+const BOWL=new THREE.Vector3(0.92,TOP,0.18);
+const bowlM=new THREE.MeshPhysicalMaterial({color:'#ffffff',transmission:0.95,thickness:0.2,roughness:0.03,ior:1.45,transparent:true,opacity:0.07,envMapIntensity:2,depthWrite:false,side:THREE.DoubleSide});
+const bowl=new THREE.Mesh(new THREE.SphereGeometry(0.2,64,32,0,Math.PI*2,Math.PI/2,Math.PI/2),bowlM);bowl.position.set(BOWL.x,TOP+0.2,BOWL.z);bowl.renderOrder=2;S.add(bowl);
+const bowlRim=new THREE.Mesh(new THREE.TorusGeometry(0.2,0.004,8,96),new THREE.MeshBasicMaterial({color:new THREE.Color(0.3,1.3,0.8)}));bowlRim.rotation.x=Math.PI/2;bowlRim.position.set(BOWL.x,TOP+0.2,BOWL.z);S.add(bowlRim);
+const leafM=new THREE.MeshPhysicalMaterial({color:'#2f8a2a',roughness:0.4,clearcoat:0.6,sheen:0.3,sheenColor:new THREE.Color('#a8e07a'),side:THREE.DoubleSide,emissive:'#0d3a10',emissiveIntensity:0.15,envMapIntensity:0.4});
+const leaves=new THREE.Group();leaves.position.set(BOWL.x,TOP+0.06,BOWL.z);S.add(leaves);
+{const R=mulberry32(21);for(let i=0;i<16;i++){const g=new THREE.PlaneGeometry(0.16,0.2,16,16);const p=g.attributes.position;for(let j=0;j<p.count;j++){const x=p.getX(j),y=p.getY(j);p.setZ(j,-1.6*x*x+0.012*Math.sin(y*60+x*30)+0.25*(y+0.1)*(y+0.1));}g.computeVertexNormals();
+  const m=new THREE.Mesh(g,leafM);const a=i/16*Math.PI*2+R()*0.3;const rr=0.04+R()*0.08;m.position.set(Math.cos(a)*rr,0.08+R()*0.07,Math.sin(a)*rr);m.rotation.set(-0.9+R()*0.4,-a+Math.PI/2,0);leaves.add(m);}}
+/* gouttes et colonies (points) */
+const ptM=new THREE.ShaderMaterial({transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,uniforms:{uH:{value:RH}},
+  vertexShader:`attribute vec3 color;attribute float size;varying vec3 vC;uniform float uH;void main(){vC=color;vec4 mv=modelViewMatrix*vec4(position,1.);gl_Position=projectionMatrix*mv;gl_PointSize=clamp(uH*size/(-mv.z),2.,26.);}`,
+  fragmentShader:`varying vec3 vC;void main(){float d=length(gl_PointCoord-.5);float a=smoothstep(.5,0.,d);float core=smoothstep(.22,0.,d);gl_FragColor=vec4(vC*(a*0.7+core*0.8),1.);}`});
+leaves.updateMatrixWorld(true);function leafPoint(R){const m=leaves.children[Math.floor(R()*leaves.children.length)];const x=(R()-0.5)*0.12,y=(R()-0.5)*0.16;const v=new THREE.Vector3(x,y,-1.6*x*x+0.25*(y+0.1)*(y+0.1)+0.012);return m.localToWorld(v);}
+const ND=1100;const G=-3.0;const drops=[];
+{const R=mulberry32(2019);for(let i=0;i<ND;i++){const t0=0.35+R()*9.0;const u=R();let tgt,kind;
+  if(t0>5.2&&u<0.26){tgt=leafPoint(R);kind=2;}
+  else if(u<0.62){tgt=new THREE.Vector3((R()*2-1)*SX*0.95,BOT+0.006,(R()*2-1)*SZ*0.95);kind=0;
+    const w=R();if(w<0.35){const s=Math.floor(R()*4);const h=BOT+R()*D;if(s===0)tgt.set(-SX+0.008,h,tgt.z);else if(s===1)tgt.set(SX-0.008,h,tgt.z);else if(s===2)tgt.set(tgt.x,h,-SZ+0.008);else tgt.set(tgt.x,h,SZ-0.008);}}
+  else{let x,z;do{x=(R()*2-1)*0.85;z=-0.25+(R()*2-1)*0.55;}while(Math.abs(x)<SX+0.01&&Math.abs(z)<SZ+0.01);tgt=new THREE.Vector3(x,TOP+0.004,Math.min(z,0.66));kind=1;}
+  const p0=CHICK_TOP.clone().add(new THREE.Vector3((R()-0.5)*0.08,(R()-0.3)*0.03,(R()-0.5)*0.06));const T=0.45+R()*0.5;
+  const v=tgt.clone().sub(p0).sub(new THREE.Vector3(0,0.5*G*T*T,0)).divideScalar(T);
+  drops.push({t0,T,p0,v,tgt,kind,ph:R()*6.283,sz:0.6+R()*0.8});}}
+const dG=new THREE.BufferGeometry();const dP=new Float32Array(ND*3),dC=new Float32Array(ND*3),dS=new Float32Array(ND);
+dG.setAttribute('position',new THREE.BufferAttribute(dP,3));dG.setAttribute('color',new THREE.BufferAttribute(dC,3));dG.setAttribute('size',new THREE.BufferAttribute(dS,1));
+const pts=new THREE.Points(dG,ptM);pts.frustumCulled=false;pts.renderOrder=6;S.add(pts);
+/* thermomètre de cuisson */
+const thermo=new THREE.Group();S.add(thermo);
+const probe=new THREE.Mesh(new THREE.CylinderGeometry(0.004,0.004,0.22,12),steelM);probe.position.y=-0.11;thermo.add(probe);
+const dial=new THREE.Mesh(new THREE.CylinderGeometry(0.045,0.045,0.018,40),tapM);dial.rotation.x=Math.PI/2;thermo.add(dial);
+const dialFace=new THREE.Mesh(new THREE.CircleGeometry(0.038,40),new THREE.MeshBasicMaterial({color:new THREE.Color(0.25,1.2,0.7)}));dialFace.position.z=0.0095;thermo.add(dialFace);
+const heatRing=new THREE.Mesh(new THREE.TorusGeometry(0.28,0.006,8,96),new THREE.MeshBasicMaterial({color:new THREE.Color(0.3,1.3,0.8),transparent:true,opacity:0,depthWrite:false}));heatRing.rotation.x=Math.PI/2;heatRing.position.set(0,BOT+0.02,0);S.add(heatRing);
+/* lumières */
+const key=new THREE.SpotLight('#ffe2c0',5,6,0.55,0.6,1.4);key.position.set(0.5,TOP+1.5,0.9);key.target.position.set(0,BOT+0.1,0);S.add(key,key.target);
+const uvL=new THREE.PointLight('#7a5bff',6,8,1.5);uvL.position.set(-1.4,TOP+0.9,0.6);S.add(uvL);
+const rimL=new THREE.PointLight('#ffb050',2.0,6,1.5);rimL.position.set(1.2,TOP+0.5,-0.5);S.add(rimL);
+const redL=new THREE.PointLight('#ff2a60',0,2.5,1.6);redL.position.set(0,BOT+0.35,0.15);S.add(redL);
+const emL=new THREE.PointLight('#46f0a8',0.6,2,1.6);emL.position.set(BOWL.x,TOP+0.45,BOWL.z+0.2);S.add(emL);
+const hemi=new THREE.HemisphereLight('#5b4cff','#120a06',0.2);S.add(hemi);
+
+const C_W=new THREE.Color(0.5,0.85,1.4),C_R=new THREE.Color(1.6,0.18,0.45),C_G=new THREE.Color(0.3,1.3,0.8);const tc=new THREE.Color();
+const raw=new THREE.Color('#e9b7a2'),cooked=new THREE.Color('#9c5a20');
+function stateScene(t){
+  const water=sm(lin(t,0.1,0.35))*(1-sm(lin(t,9.4,9.8)));
+  streamM.uniforms.uT.value=t;streamM.uniforms.uK.value=water;stream.scale.set(1,Math.max(0.001,water),1);stream.position.y=SPOUT.y-SLEN*water/2;
+  const clean=sm(lin(t,10.0,11.4)); // disparition des bactéries après cuisson
+  let nRed=0;
+  for(let i=0;i<ND;i++){const d=drops[i];const s=t-d.t0;let x=0,y=-10,z=0,br=0,sz=0;tc.setRGB(0,0,0);
+    if(s>0){if(s<d.T){x=d.p0.x+d.v.x*s;y=d.p0.y+d.v.y*s+0.5*G*s*s;z=d.p0.z+d.v.z*s;tc.copy(C_W).lerp(C_R,lin(s,0,d.T)*0.6);br=0.9;sz=0.006*d.sz;}
+      else{x=d.tgt.x;y=d.tgt.y;z=d.tgt.z;const age=s-d.T;const grow=sm(lin(age,0,0.6));tc.copy(C_R);br=(0.55+0.45*Math.sin(t*5+d.ph)*0.3)*grow*(1-clean)*(d.kind===2?2.0:1.25);sz=(0.006+0.009*grow)*d.sz*(d.kind===2?1.5:1);nRed++;
+        if(age<0.12){br+=1.2*(1-age/0.12);}}}
+    dP[i*3]=x;dP[i*3+1]=y;dP[i*3+2]=z;dC[i*3]=tc.r*br;dC[i*3+1]=tc.g*br;dC[i*3+2]=tc.b*br;dS[i]=sz;}
+  dG.attributes.position.needsUpdate=true;dG.attributes.color.needsUpdate=true;dG.attributes.size.needsUpdate=true;
+  redL.intensity=Math.min(0.5,nRed/900)*(1-clean);
+  // laitue qui rougit légèrement en phase 3
+  const leafBad=sm(lin(t,6.6,8.4))*(1-clean);leafM.emissive.setRGB(0.05+0.25*leafBad,0.23-0.15*leafBad,0.06+0.08*leafBad);emL.color.setRGB(mix(0.27,1,leafBad),mix(0.94,0.2,leafBad),mix(0.66,0.4,leafBad));
+  // cuisson : le poulet dore, thermomètre, anneau émeraude
+  const cook=sm(lin(t,9.8,11.2));rawM.color.copy(raw).lerp(cooked,cook);rawM.emissive.setRGB(mix(0.23,0.5,cook),mix(0.08,0.2,cook),mix(0.06,0.02,cook));rawM.emissiveIntensity=0.06+0.12*cook*(0.8+0.2*Math.sin(t*9));
+  const ti=eback(lin(t,10.2,10.8));thermo.position.set(0.06,BOT+0.085+0.12+mix(0.35,0.08,ti),0.04);thermo.rotation.set(0,0,0.25);thermo.visible=t>10.1;
+  dialFace.material.color.setRGB(mix(0.9,0.15,cook),mix(0.2,0.75,cook),mix(0.2,0.45,cook));
+  heatRing.material.opacity=0.7*sm(lin(t,10.6,11.2));heatRing.scale.setScalar(1+0.05*Math.sin(t*4));
+  key.color.setRGB(1,mix(0.88,0.78,cook),mix(0.75,0.5,cook));
+  chick.rotation.y=Math.sin(t*0.4)*0.15;
+  goldM.color.setRGB(mix(1.4,0.3,clean),mix(0.9,1.3,clean),mix(0.28,0.8,clean));
+}
+/* caméra */
+function camAt(t){let Pc,L;const V=(a,b,c)=>new THREE.Vector3(a,b,c);const lv=(A,B,k)=>A.clone().lerp(B,k);
+  if(t<3.2){const k=eio(lin(t,0,3.2));Pc=lv(V(0.3,1.3,0.95),V(0.22,1.42,1.2),k);L=lv(V(0,0.9,-0.02),V(0,0.95,0),k);}
+  else if(t<6.6){const k=eio(lin(t,3.2,6.6));Pc=lv(V(0.22,1.42,1.2),V(-0.25,1.8,1.45),k);L=lv(V(0,0.95,0),V(0.05,1.0,-0.05),k);}
+  else if(t<9.6){const k=eio(lin(t,6.6,8.1));const k2=lin(t,8.1,9.6);Pc=lv(V(-0.25,1.8,1.45),V(1.42,1.5,1.0),k).add(V(-0.06*k2,-0.04*k2,-0.08*k2));L=lv(V(0.05,1.0,-0.05),V(0.9,1.13,0.15),k);}
+  else{const k=eio(lin(t,9.6,10.9));Pc=lv(V(1.36,1.46,0.92),V(0.12,1.36,1.05),k).add(V(0.05*lin(t,10.9,DUR),0,-0.06*lin(t,10.9,DUR)));L=lv(V(0.9,1.13,0.15),V(0,0.95,0),k);}
+  cam.position.copy(Pc);cam.lookAt(L);cam.updateMatrixWorld();}
+/* textes */
+const BL=[
+ {a:0,z:3.2,y:200,stg:0.3,L:[['sb','font-size:62px','Tu rinces ton poulet cru&#8239;?'],['bk','font-size:100px','Tu arroses'],['bk','font-size:100px','<span class="rd">ta cuisine</span>'],['bk','font-size:84px','de bactéries.']]},
+ {a:3.2,z:6.6,y:190,stg:0.3,L:[['bd','font-size:54px','<span class="go">Étude USDA</span> · après le rinçage&#8239;:'],['bk','font-size:150px','<span class="rd">60&#8239;%</span>'],['bk','font-size:70px','des éviers contaminés.']]},
+ {a:6.6,z:9.6,y:190,stg:0.28,L:[['bd','font-size:54px','Et la salade préparée après&#8239;?'],['bk','font-size:150px','<span class="rd">26&#8239;%</span>'],['bk','font-size:70px','contaminées.']]},
+ {a:9.6,z:DUR,y:200,stg:0.25,L:[['md','font-size:54px','La parade&#8239;:'],['bk','font-size:96px','<span class="em">ne le rince pas.</span>'],['bd','font-size:54px','Cuis-le à cœur, lave tes mains.']]},
+ {a:11.0,z:DUR,y:1290,btn:1,L:[['bd','font-size:38px','<span id="shb">Envoie-le à qui rince son poulet</span>']]},
+];
+const TX=document.getElementById('texts');
+BL.forEach(b=>{const d=document.createElement('div');d.className='blk';d.style.top=b.y+'px';b.el=d;b.lines=[];
+  b.L.forEach(([cls,css,html])=>{const ln=document.createElement('div');ln.className='ln '+cls;ln.style.cssText=css;ln.innerHTML=html;d.appendChild(ln);b.lines.push(ln);});TX.appendChild(d);});
+const $=id=>document.getElementById(id);
+function styleText(t){
+  for(const b of BL){const el=b.el;if(t<b.a-0.02||t>b.z+0.02){el.style.opacity=0;continue;}el.style.opacity=1;
+    b.lines.forEach((L,li)=>{let op=1,sx=1,sy=1;const la=b.a+li*(b.stg||0.12);
+      if(b.btn){const k=lin(t,b.a,b.a+0.32);sx=sy=mix(0.6,1,eback(k))*(1+0.03*Math.sin(Math.max(0,t-b.a-0.5)*6));op=lin(t,b.a,b.a+0.06);}
+      else if(t<la&&b.a>0)op=0;else if(t<la+0.6&&b.a>0){const p=lin(t,la,la+0.28);const e=springE(p);sy=mix(1.45,1,e);sx=mix(0.94,1,e);op=lin(p,0,0.3);}
+      else if(b.a===0&&li>=2){const p=lin(t,0.6,1.3);sx=sy=1+0.07*Math.sin(Math.PI*p);}
+      if(t>b.z-0.22&&b.z<DUR-0.1){const p=lin(t,b.z-0.22,b.z);op*=1-p;sy*=mix(1,0.6,p);}
+      L.style.opacity=op.toFixed(3);L.style.transform=`scale(${sx.toFixed(4)},${sy.toFixed(4)})`;});}
+  const so=(id,a,z)=>{$(id).style.opacity=(lin(t,a,a+0.2)*(1-lin(t,z-0.22,z))).toFixed(3);};so('srcA',3.4,DUR);so('temp',10.6,DUR);
+  $('pillW').style.opacity=(1-lin(t,3.0,3.3)).toFixed(3);
+  $('sim').style.opacity=(lin(t,3.6,3.9)).toFixed(3);
+  const g=eio(lin(t,10.4,11.0));const w=260+220*g,h=w*379/1160;const top=1560-h;const s=$('sig');s.style.width=w+'px';s.style.left=(960-w)+'px';s.style.top=top+'px';
+}
+window.renderAt=(t)=>{camAt(t);stateScene(t);styleText(t);comp.render();};
+window.sceneReady=(async()=>{for(const f of ['IDBk','IDSb','IDBd','IDMd','IMd'])await document.fonts.load(`100px ${f}`);await document.fonts.ready;
+  for(const b of BL){b.el.style.opacity=1;for(const L of b.lines){L.style.opacity=1;L.style.transform='none';const rg=document.createRange();rg.selectNodeContents(L);const bb=rg.getBoundingClientRect();
+    if(bb.left<62||bb.right>1018)console.warn('trop large',Math.round(bb.left),Math.round(bb.right),L.textContent);}b.el.style.opacity=0;}
+  window.renderAt(0);})();
+</script></body></html>
