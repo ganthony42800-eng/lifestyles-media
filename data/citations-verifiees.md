@@ -96,3 +96,4 @@ Règle : une citation n'entre ici qu'avec une source primaire datée (lettre, li
 
 ## Principes écartés
 - Écrire ses inquiétudes 10 min avant un examen (Ramirez & Beilock, Science 2011) : réplication échouée (Camerer et al., Nature Human Behaviour 2018, doi:10.1038/s41562-018-0399-z) → ne pas présenter comme établi.
+| 2026-12-01 | Chaque promesse que tu te tiens te rend fiable. À tes propres yeux. | Confiance / conditionnement (story animée du soir) |
