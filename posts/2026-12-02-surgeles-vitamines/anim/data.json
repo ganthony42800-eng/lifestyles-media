@@ -1,0 +1,67 @@
+{
+ "kind": "fait",
+ "w": 1080,
+ "h": 1350,
+ "duree": 11,
+ "seed": 1712,
+ "shape": "sphere",
+ "nodes": 260,
+ "link": 1.15,
+ "camZ": 13.5,
+ "camY": -0.4,
+ "lookY": -0.3,
+ "pill": "NUTRITION · <b>ÉTUDE 2017</b>",
+ "hook": [
+  "*Surgelé* ou frais ?",
+  "Souvent _match_ _nul._"
+ ],
+ "hookFs": 68,
+ "counter": {
+  "prefix": "",
+  "value": 8,
+  "suffix": " produits",
+  "dec": 0,
+  "label": "testés frais, <b>frais gardés 5 jours</b> au frigo,<br>et surgelés (brocoli, épinards, fraises…)"
+ },
+ "bigFs": 190,
+ "lblFs": 34,
+ "bullets": [
+  "Mesurés : vitamine C, bêta-carotène, folates",
+  "Le plus souvent : <b>aucune différence</b>",
+  "Sinon, le surgelé bat plus souvent<br>le « frais de 5 jours »"
+ ],
+ "cardFs": 35,
+ "nuance": "3 vitamines et 8 produits seulement :<br>pas une règle pour tous les aliments.",
+ "nuaFs": 30,
+ "cta": "Envoie-le à qui culpabilise d'acheter surgelé",
+ "ctaFs": 31,
+ "source": "Li et al. · J. Food Compos. Anal. · 2017",
+ "srcFs": 24,
+ "sigW": 330,
+ "t": {
+  "hookOut": null,
+  "big": 1.3,
+  "bigOut": 5.4,
+  "card": 5.7,
+  "cardOut": null,
+  "nua": 7.9,
+  "cta": 9.0,
+  "hook": -1.2,
+  "pill": -1
+ },
+ "pos": {
+  "pill": 66,
+  "hook": 148,
+  "big": 390,
+  "lbl": 690,
+  "card": 380,
+  "nua": 880,
+  "cta": 1030,
+  "src": 1150,
+  "sig": 1205
+ },
+ "formAdv": 2.0,
+ "edge0": 0.35,
+ "tilt": 0.35,
+ "accent": "#3EF0C0"
+}

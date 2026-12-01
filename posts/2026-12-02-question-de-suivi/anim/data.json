@@ -1,0 +1,67 @@
+{
+ "kind": "fait",
+ "w": 1080,
+ "h": 1350,
+ "duree": 11,
+ "seed": 1202,
+ "shape": "helice",
+ "nodes": 260,
+ "link": 1.15,
+ "camZ": 13.5,
+ "camY": -0.4,
+ "lookY": -0.3,
+ "pill": "COMMUNICATION · <b>HARVARD 2017</b>",
+ "hook": [
+  "Pose une question *de* *suivi*,",
+  "on t'apprécie _plus._"
+ ],
+ "hookFs": 68,
+ "counter": {
+  "prefix": "",
+  "value": 398,
+  "suffix": "",
+  "dec": 0,
+  "label": "participants, chats de 15 min : on apprécie plus<br>celui qui pose <b>beaucoup de questions</b>"
+ },
+ "bigFs": 210,
+ "lblFs": 34,
+ "bullets": [
+  "Le levier : les questions <b>de suivi</b>",
+  "Elles rebondissent sur ce que l'autre <b>vient de dire</b>",
+  "Changer de sujet, ça ne marche pas pareil"
+ ],
+ "cardFs": 35,
+ "nuance": "Effet modeste, en laboratoire. Et personne<br>ne l'anticipe : on pose trop peu de questions.",
+ "nuaFs": 30,
+ "cta": "Envoie-le à quelqu'un qui a un entretien",
+ "ctaFs": 31,
+ "source": "Huang et al. · JPSP · 2017",
+ "srcFs": 24,
+ "sigW": 330,
+ "t": {
+  "hookOut": null,
+  "big": 1.3,
+  "bigOut": 5.4,
+  "card": 5.7,
+  "cardOut": null,
+  "nua": 7.9,
+  "cta": 9.0,
+  "hook": -1.2,
+  "pill": -1
+ },
+ "pos": {
+  "pill": 66,
+  "hook": 148,
+  "big": 390,
+  "lbl": 690,
+  "card": 380,
+  "nua": 880,
+  "cta": 1030,
+  "src": 1150,
+  "sig": 1205
+ },
+ "formAdv": 2.0,
+ "edge0": 0.35,
+ "tilt": 0.35,
+ "accent": "#9C8CFF"
+}

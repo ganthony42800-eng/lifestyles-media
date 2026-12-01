@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8">
+<title>Cardio à jeun — Lifestyles</title>
+<style>
+@font-face{font-family:IDBk;src:url(/engine/fonts/InterDisplay-Black.otf)}
+@font-face{font-family:IDSb;src:url(/engine/fonts/InterDisplay-SemiBold.otf)}
+@font-face{font-family:IDBd;src:url(/engine/fonts/InterDisplay-Bold.otf)}
+@font-face{font-family:IDMd;src:url(/engine/fonts/InterDisplay-Medium.otf)}
+@font-face{font-family:IMd;src:url(/engine/fonts/Inter-Medium.otf)}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#03070A}
+#gl{position:absolute;left:0;top:0;width:1080px;height:1920px}
+#vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 85% 65% at 50% 50%,rgba(3,6,10,0) 55%,rgba(3,6,10,.72) 100%)}
+.blk{position:absolute;left:60px;width:960px;opacity:0}
+.blk::before{content:'';position:absolute;inset:-50px -20px;z-index:-1;background:radial-gradient(closest-side,rgba(3,6,12,.74),rgba(3,6,12,.42) 60%,rgba(3,6,12,0))}
+.ln{display:block;text-align:center;color:#F4F7F6;white-space:nowrap;transform-origin:50% 82%;line-height:1.12;text-shadow:0 2px 12px rgba(2,4,8,.8)}
+.bk{font-family:IDBk}.sb{font-family:IDSb}.md{font-family:IDMd}.bd{font-family:IDBd}
+.go{color:#FFC14D;text-shadow:0 0 26px rgba(255,193,77,.5),0 2px 10px rgba(2,2,10,.8)}
+.em{color:#46F0A8;text-shadow:0 0 26px rgba(70,240,168,.5),0 2px 10px rgba(2,2,10,.8)}
+.rd{color:#FF6F8E;text-shadow:0 0 28px rgba(255,90,122,.6),0 2px 10px rgba(2,2,10,.8)}
+.pl{display:inline-block;font-family:IMd;font-size:30px;color:#EEF0F6;padding:8px 24px;border-radius:26px;background:rgba(6,12,16,.82);border:1px solid rgba(255,255,255,.22);text-shadow:none}
+.src{position:absolute;left:540px;top:1665px;transform:translateX(-50%);white-space:nowrap;opacity:0}
+#pillW{position:absolute;left:0;width:1080px;top:120px;display:flex;justify-content:center;opacity:0}
+#pill{height:58px;padding:0 28px;border:2px solid #46F0A8;border-radius:32px;background:rgba(6,12,16,.82);color:#F4F7F6;font-family:IDBd;font-size:30px;letter-spacing:.12em;display:flex;align-items:center;box-shadow:0 0 18px rgba(70,240,168,.35)}
+.lab{position:absolute;transform:translate(-50%,-50%);white-space:nowrap;opacity:0;font-family:IDBd;font-size:34px;letter-spacing:.12em;color:#F4F7F6;padding:8px 22px;border-radius:28px;background:rgba(6,12,16,.85);border:2px solid #FFC14D}
+#eq{position:absolute;transform:translate(-50%,-50%);font-family:IDBk;font-size:150px;color:#46F0A8;opacity:0;text-shadow:0 0 30px rgba(70,240,168,.7)}
+#shb{display:inline-block;padding:14px 38px 18px;border-radius:50px;background:#FFC14D;color:#140A00;box-shadow:0 0 30px rgba(255,193,77,.6);text-shadow:none}
+#sig{position:absolute;opacity:.97;filter:drop-shadow(0 2px 8px rgba(2,2,10,.7))}
+#sim{position:absolute;left:70px;top:1760px;font-family:IMd;font-size:26px;color:rgba(236,240,248,.8);padding:3px 14px;border-radius:18px;background:rgba(6,12,16,.6)}
+</style>
+<script type="importmap">{"imports":{"three":"/engine/vendor/three/three.module.js","three/addons/":"/engine/vendor/three/addons/"}}</script>
+</head><body>
+<div id="vig"></div>
+<div id="texts"></div>
+<div id="pillW"><div id="pill">SPORT · MYTHE OU SCIENCE</div></div>
+<div class="lab" id="labA">À JEUN</div>
+<div class="lab" id="labB">APRÈS UN REPAS</div>
+<div id="eq">=</div>
+<div class="src" id="srcA"><span class="pl">Schoenfeld et al. · JISSN 2014</span></div>
+<div id="sim">Illustration 3D · non à l’échelle</div>
+<img id="sig" src="signature-officielle.png" alt="">
+<script type="module">
+import * as THREE from 'three';
+import {EffectComposer} from 'three/addons/postprocessing/EffectComposer.js';
+import {RenderPass} from 'three/addons/postprocessing/RenderPass.js';
+import {UnrealBloomPass} from 'three/addons/postprocessing/UnrealBloomPass.js';
+import {OutputPass} from 'three/addons/postprocessing/OutputPass.js';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+const RW=720,RH=1280;
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));const lin=(t,a,b)=>clamp((t-a)/(b-a));const mix=(a,b,k)=>a+(b-a)*k;
+const sm=x=>{x=clamp(x);return x*x*(3-2*x)};const eio=x=>{x=clamp(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2};
+const springE=p=>p>=1?1:(p<=0?0:1-Math.exp(-5.2*p)*Math.cos(8.6*p));const eback=x=>{x=clamp(x);const c1=1.9,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2);};
+function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+
+const r=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});
+r.setPixelRatio(1);r.setSize(RW,RH,false);r.domElement.id='gl';document.body.prepend(r.domElement);
+r.toneMapping=THREE.ACESFilmicToneMapping;r.toneMappingExposure=1.0;r.shadowMap.enabled=true;r.shadowMap.type=THREE.PCFSoftShadowMap;
+const S=new THREE.Scene();S.background=new THREE.Color('#03070A');S.fog=new THREE.FogExp2('#03080B',0.045);
+const pm=new THREE.PMREMGenerator(r);S.environment=pm.fromScene(new RoomEnvironment(),0.04).texture;S.environmentIntensity=0.25;
+const cam=new THREE.PerspectiveCamera(42,RW/RH,0.05,160);
+const comp=new EffectComposer(r);comp.setPixelRatio(1);comp.setSize(RW,RH);comp.addPass(new RenderPass(S,cam));
+const bloom=new UnrealBloomPass(new THREE.Vector2(RW,RH),0.45,0.5,0.62);comp.addPass(bloom);comp.addPass(new OutputPass());
+
+/* sol : piste d'athlétisme ovale en résine noire, couloirs émeraude, lignes or */
+function trackTex(){const c=document.createElement('canvas');c.width=2048;c.height=2048;const g=c.getContext('2d');const R=mulberry32(9);
+  g.fillStyle='#05090B';g.fillRect(0,0,2048,2048);
+  for(let i=0;i<9000;i++){g.fillStyle=`rgba(${80+R()*60},${110+R()*60},${110+R()*50},${R()*0.05})`;g.fillRect(R()*2048,R()*2048,2,2);}
+  const lane=(rx,ry,col,w)=>{g.strokeStyle=col;g.lineWidth=w;g.beginPath();g.ellipse(1024,1024,rx,ry,0,0,Math.PI*2);g.stroke();};
+  for(let k=0;k<7;k++){lane(380+k*90,250+k*90,k==0||k==6?'rgba(255,190,90,.55)':'rgba(70,240,168,.32)',k==0||k==6?6:3);}
+  g.fillStyle='rgba(70,240,168,.05)';g.beginPath();g.ellipse(1024,1024,920,790,0,0,Math.PI*2);g.ellipse(1024,1024,380,250,0,0,Math.PI*2);g.fill('evenodd');
+  for(let k=0;k<6;k++){g.fillStyle='rgba(255,255,255,.35)';g.fillRect(1024-6,1024+250+k*90+20,12,50);}
+  const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;return t;}
+const floor=new THREE.Mesh(new THREE.CircleGeometry(18,128),new THREE.MeshStandardMaterial({map:trackTex(),roughness:0.2,metalness:0.25}));
+floor.rotation.x=-Math.PI/2;floor.receiveShadow=true;floor.renderOrder=-3;S.add(floor);
+const floor2=new THREE.Mesh(new THREE.PlaneGeometry(90,90),new THREE.MeshStandardMaterial({color:'#04080A',roughness:0.4,metalness:0.2}));floor2.rotation.x=-Math.PI/2;floor2.position.y=-0.02;S.add(floor2);
+
+const metal=new THREE.MeshPhysicalMaterial({color:'#121A1C',metalness:0.92,roughness:0.22,clearcoat:1,clearcoatRoughness:0.1});
+const goldM=new THREE.MeshPhysicalMaterial({color:'#d9a441',metalness:1,roughness:0.18,clearcoat:1});
+/* estrade commune */
+{const b=new THREE.Mesh(new THREE.BoxGeometry(4.4,0.22,1.9),new THREE.MeshPhysicalMaterial({color:'#0B1012',metalness:0.6,roughness:0.45,clearcoat:0.3}));b.position.y=0.11;b.castShadow=b.receiveShadow=true;S.add(b);
+ const e=new THREE.Mesh(new THREE.BoxGeometry(4.46,0.025,1.96),new THREE.MeshBasicMaterial({color:new THREE.Color(0.1,0.6,0.35)}));e.position.y=0.225;S.add(e);}
+
+/* deux réservoirs de verre remplis de « gras » ambré */
+const H=3.0,R0=0.55,Y0=0.42,XS=[-1.05,1.05];
+const glassM=new THREE.MeshPhysicalMaterial({color:'#cfe8e0',metalness:0,roughness:0.04,transparent:true,opacity:0.13,clearcoat:1,clearcoatRoughness:0.03,side:THREE.DoubleSide,envMapIntensity:3,depthWrite:false});
+const liqVS=`varying vec2 vU;varying vec3 vN;varying vec3 vV;void main(){vU=uv;vN=normalize(normalMatrix*normal);vec4 mv=modelViewMatrix*vec4(position,1.);vV=normalize(-mv.xyz);gl_Position=projectionMatrix*mv;}`;
+const liqFS=`uniform float uT;uniform vec3 uC;varying vec2 vU;varying vec3 vN;varying vec3 vV;
+  float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5);}
+  void main(){float f=abs(dot(vN,vV));float rim=pow(1.-f,2.);float core=pow(f,3.);
+   float b=0.;for(int i=0;i<3;i++){float fi=float(i);vec2 q=vec2(floor(vU.x*22.+fi*7.),floor(vU.y*26.+uT*(1.2+fi*.5)));b+=step(0.94,h(q))*0.7;}
+   vec3 c=uC*(0.05+0.09*core+0.38*rim)+uC*b*0.1;gl_FragColor=vec4(c,1.);}`;
+const tubes=[];
+XS.forEach((x,ti)=>{
+  const g=new THREE.Group();g.position.x=x;S.add(g);
+  const glass=new THREE.Mesh(new THREE.CylinderGeometry(R0,R0,H,96,1,true),glassM);glass.renderOrder=7;glass.position.y=Y0+H/2;g.add(glass);
+  const capB=new THREE.Mesh(new THREE.CylinderGeometry(R0+0.08,R0+0.1,0.2,96),goldM);capB.position.y=Y0;capB.castShadow=true;g.add(capB);
+  const capT=new THREE.Mesh(new THREE.CylinderGeometry(R0+0.08,R0+0.08,0.16,96),goldM);capT.position.y=Y0+H;capT.castShadow=true;g.add(capT);
+  for(let k=1;k<10;k++){const m=new THREE.Mesh(new THREE.TorusGeometry(R0+0.005,k%5==0?0.012:0.006,8,96,Math.PI*0.9),new THREE.MeshBasicMaterial({color:new THREE.Color(1,1,1.1),transparent:true,opacity:0.55,depthWrite:false}));
+    m.rotation.x=Math.PI/2;m.rotation.z=Math.PI*0.55;m.position.y=Y0+0.1+(H-0.2)*k/10;g.add(m);}
+  const ring=new THREE.Mesh(new THREE.TorusGeometry(R0+0.16,0.016,10,128),new THREE.MeshBasicMaterial({color:new THREE.Color(1.5,1.0,0.35)}));ring.rotation.x=Math.PI/2;ring.position.y=0.26;g.add(ring);
+  const liqM=new THREE.ShaderMaterial({transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,uniforms:{uT:{value:0},uC:{value:new THREE.Color(1.6,1.0,0.3)}},vertexShader:liqVS,fragmentShader:liqFS});
+  const liq=new THREE.Mesh(new THREE.CylinderGeometry(R0-0.05,R0-0.05,1,64,1,true),liqM);liq.renderOrder=5;g.add(liq);
+  const menM=new THREE.MeshBasicMaterial({color:new THREE.Color(1.8,1.2,0.4),transparent:true,opacity:0.35,blending:THREE.AdditiveBlending,depthWrite:false});
+  const men=new THREE.Mesh(new THREE.CircleGeometry(R0-0.05,64),menM);men.rotation.x=-Math.PI/2;men.renderOrder=6;g.add(men);
+  const menR=new THREE.Mesh(new THREE.TorusGeometry(R0-0.04,0.02,10,96),menM);menR.rotation.x=Math.PI/2;menR.renderOrder=6;g.add(menR);
+  const L=new THREE.PointLight('#ffb040',4,5,1.4);g.add(L);
+  tubes.push({g,liq,liqM,men,menR,menM,L,ring});
+});
+
+/* coureur stylisé : silhouette de lumière qui tourne sur la piste (traînée) */
+const NR=420;const rG=new THREE.BufferGeometry();const rP=new Float32Array(NR*3),rK=new Float32Array(NR);rG.setAttribute('position',new THREE.BufferAttribute(rP,3));rG.setAttribute('aK',new THREE.BufferAttribute(rK,1));
+const rM=new THREE.ShaderMaterial({transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,uniforms:{uH:{value:RH}},
+  vertexShader:`attribute float aK;varying float vK;uniform float uH;void main(){vK=aK;vec4 mv=modelViewMatrix*vec4(position,1.);gl_Position=projectionMatrix*mv;gl_PointSize=clamp(uH*0.010/(-mv.z)*(0.6+aK*2.),2.,30.);}`,
+  fragmentShader:`varying float vK;void main(){float d=length(gl_PointCoord-.5);float a=smoothstep(.5,0.,d);gl_FragColor=vec4(vec3(0.35,1.7,0.95)*a*vK*0.8,1.);}`});
+const runner=new THREE.Points(rG,rM);runner.frustumCulled=false;S.add(runner);
+
+/* particules : poussière + gras « brûlé » qui s'élève des deux réservoirs */
+const NP=1100;const pG=new THREE.BufferGeometry();const pP=new Float32Array(NP*3),pK=new Float32Array(NP),pC=new Float32Array(NP);const PU=[];{const R=mulberry32(21);for(let i=0;i<NP;i++)PU.push([R(),R(),R(),R(),R()]);}
+pG.setAttribute('position',new THREE.BufferAttribute(pP,3));pG.setAttribute('aK',new THREE.BufferAttribute(pK,1));pG.setAttribute('aC',new THREE.BufferAttribute(pC,1));
+const pM=new THREE.ShaderMaterial({transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,uniforms:{uH:{value:RH}},
+  vertexShader:`attribute float aK;attribute float aC;varying float vK;varying float vC;uniform float uH;void main(){vK=aK;vC=aC;vec4 mv=modelViewMatrix*vec4(position,1.);gl_Position=projectionMatrix*mv;gl_PointSize=clamp(uH*0.006/(-mv.z)*(1.+aK*3.),2.,40.);}`,
+  fragmentShader:`varying float vK;varying float vC;void main(){float d=length(gl_PointCoord-.5);float a=smoothstep(.5,0.,d);vec3 c=mix(vec3(0.3,0.9,0.8),vec3(1.6,1.0,0.3),vC);gl_FragColor=vec4(c*a*(0.25+0.9*vK),1.);}`});
+const dust=new THREE.Points(pG,pM);dust.frustumCulled=false;S.add(dust);
+
+/* stade : projecteurs sur mâts + anneau */
+{const R=mulberry32(31);const eM=new THREE.MeshBasicMaterial({color:new THREE.Color(0.25,1.4,0.8)});const gM=new THREE.MeshBasicMaterial({color:new THREE.Color(1.4,0.9,0.3)});
+ for(let i=0;i<12;i++){const an=i/12*Math.PI*2+0.13;const rr=14+R()*2;const h=8+R()*5;
+  const p=new THREE.Mesh(new THREE.BoxGeometry(0.4,h,0.4),metal);p.position.set(Math.cos(an)*rr,h/2,Math.sin(an)*rr);S.add(p);
+  const head=new THREE.Mesh(new THREE.BoxGeometry(1.4,0.5,0.2),i%3==0?gM:eM);head.position.set(Math.cos(an)*rr,h+0.2,Math.sin(an)*rr);head.lookAt(0,h,0);S.add(head);}
+ const halo=new THREE.Mesh(new THREE.TorusGeometry(11,0.05,10,200),gM);halo.rotation.x=Math.PI/2;halo.position.y=11;S.add(halo);}
+
+S.add(new THREE.HemisphereLight('#3fd3b0','#120a06',0.14));
+const key=new THREE.SpotLight('#fff0d8',30,22,0.5,0.6,1.3);key.position.set(2.5,9,4);key.target.position.set(0,1.5,0);key.castShadow=true;key.shadow.mapSize.set(1024,1024);S.add(key,key.target);
+const eL=new THREE.PointLight('#40f0a8',7,12,1.5);eL.position.set(-3,3,-1.5);S.add(eL);
+const gL=new THREE.PointLight('#ffb040',4,10,1.5);gL.position.set(3,1.2,-2);S.add(gL);
+for(const [x,z,c,ii] of [[-1.05,0,'#fff1dc',0.028],[1.05,0,'#fff1dc',0.028],[0,-3.5,'#46f0a8',0.02]]){
+  const cone=new THREE.Mesh(new THREE.ConeGeometry(1.6,10,48,1,true),new THREE.ShaderMaterial({transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,side:THREE.DoubleSide,
+    uniforms:{uC:{value:new THREE.Color(c)},uI:{value:ii}},vertexShader:`varying float vY;varying vec3 vN;varying vec3 vV;void main(){vY=position.y;vN=normalize(normalMatrix*normal);vec4 mv=modelViewMatrix*vec4(position,1.);vV=normalize(-mv.xyz);gl_Position=projectionMatrix*mv;}`,
+    fragmentShader:`uniform vec3 uC;uniform float uI;varying float vY;varying vec3 vN;varying vec3 vV;void main(){float f=pow(abs(dot(vN,vV)),2.0);float h=smoothstep(-5.,5.,vY);gl_FragColor=vec4(uC*uI*f*h,1.);}`}));
+  cone.position.set(x,5,z);cone.renderOrder=-1;S.add(cone);}
+
+/* ---------- temps ---------- */
+const T_D0=3.3,T_D1=8.6,T_V=9.0;
+const level=t=>mix(1,0.58,eio(lin(t,T_D0,T_D1)));
+function stateScene(t){
+  const l=level(t);const v=sm(lin(t,T_V,T_V+0.8));
+  const lh=(H-0.2)*l;const yb=Y0+0.1;
+  const amber=new THREE.Color(1.6,1.0,0.3),emer=new THREE.Color(0.25,1.6,0.85);
+  const c=amber.clone().lerp(emer,v);
+  tubes.forEach((tb,i)=>{tb.liq.scale.y=lh;tb.liq.position.y=yb+lh/2;tb.men.position.y=yb+lh+0.005;tb.menR.position.y=yb+lh;
+    tb.liqM.uniforms.uC.value.copy(c);tb.liqM.uniforms.uT.value=t+i*3.1;tb.menM.color.copy(c).multiplyScalar(1.1);
+    tb.L.color.setRGB(c.r/1.8,c.g/1.8,c.b/1.8);tb.L.position.set(0,yb+lh*0.6,0.9);tb.L.intensity=3+1.5*l+3*v*(1-lin(t,10.5,12));});
+  /* coureur : tourne sur le couloir 3 */
+  const ph=t*0.55;for(let i=0;i<NR;i++){const k=i/NR;const a=ph-k*0.9;const rx=6.6,rz=4.9;const j=(i*7919%97)/97;
+    rP[i*3]=Math.cos(a)*rx+(j-.5)*0.25;rP[i*3+2]=Math.sin(a)*rz+((i*31%53)/53-.5)*0.25;rP[i*3+1]=0.15+((i*13%71)/71)*1.6*(1-k*0.7);rK[i]=(1-k)*(1-k);}
+  rG.attributes.position.needsUpdate=true;rG.attributes.aK.needsUpdate=true;
+  /* particules */
+  const burn=lin(t,T_D0,T_D0+0.4)*(1-lin(t,T_D1,T_D1+0.6));
+  for(let i=0;i<NP;i++){const [a,b,q,w,e]=PU[i];let px,py,pz,k,cc=0;
+    if(i<500){const an=a*6.283,rr=2.5+b*8;px=Math.cos(an+t*0.04*(0.5+w))*rr;pz=Math.sin(an+t*0.04*(0.5+w))*rr;py=(q*7+t*0.1*(0.3+w))%7;k=0.08+0.22*e;}
+    else{const ti=i%2;const life=(t*0.45+a)%1;const an=b*6.283;const rr=(R0-0.12)*Math.sqrt(q);
+      px=XS[ti]+Math.cos(an)*rr*(1-life*0.5);pz=Math.sin(an)*rr*(1-life*0.5);py=yb+lh+life*(1.4+w*1.6);
+      k=burn*(1-life)*0.95;cc=1-v;}
+    pP[i*3]=px;pP[i*3+1]=py;pP[i*3+2]=pz;pK[i]=clamp(k);pC[i]=clamp(cc);}
+  pG.attributes.position.needsUpdate=true;pG.attributes.aK.needsUpdate=true;pG.attributes.aC.needsUpdate=true;
+  bloom.strength=0.42+0.22*v*(1-lin(t,11,12.5));
+}
+function camAt(t){
+  const an=mix(-0.42,0.38,t/13)+0.06*Math.sin(t*0.5);
+  const push=eio(lin(t,0,3.0));const pull=sm(lin(t,10.8,13));
+  const rad=mix(13.5,10.6,push)+pull*1.4;const y=mix(2.6,2.2,push)+pull*0.8;
+  cam.position.set(Math.sin(an)*rad,y,Math.cos(an)*rad);
+  cam.lookAt(0,2.3+pull*0.3,0);cam.updateMatrixWorld();}
+/* ---------- textes ---------- */
+const BL=[
+ {a:0,z:3.2,y:190,stg:0.3,L:[['bk','font-size:100px','Tu cours <span class="go">à jeun</span>'],['bk','font-size:100px','pour brûler'],['bk','font-size:100px','plus de gras&#8239;?']]},
+ {a:3.2,z:6.3,y:200,stg:0.28,L:[['bd','font-size:56px','Test&#8239;: 20 jeunes femmes'],['bk','font-size:84px','4 semaines'],['sb','font-size:48px','1 h de cardio, 3 fois par semaine']]},
+ {a:6.3,z:9.0,y:200,stg:0.28,L:[['bd','font-size:56px','À jeun ou après un repas&#8239;:'],['bk','font-size:92px','<span class="em">même perte</span>'],['bk','font-size:92px','<span class="em">de gras</span>']]},
+ {a:9.0,z:11.1,y:190,stg:0.25,L:[['bk','font-size:150px','<span class="rd">MYTHE</span>'],['sb','font-size:46px','aucune différence entre les groupes']]},
+ {a:11.1,z:13.0,y:200,stg:0.22,L:[['md','font-size:54px','Ton cardio&#8239;?'],['bk','font-size:96px','Fais-le quand'],['bk','font-size:96px','<span class="em">ça t’arrange</span>.']]},
+ {a:11.6,z:13.0,y:1030,btn:1,L:[['bd','font-size:36px','<span id="shb">Envoie-le à qui court le ventre vide</span>']]},
+];
+const TX=document.getElementById('texts');
+BL.forEach(b=>{const d=document.createElement('div');d.className='blk';d.style.top=b.y+'px';b.el=d;b.lines=[];
+  b.L.forEach(([cls,css,html])=>{const ln=document.createElement('div');ln.className='ln '+cls;ln.style.cssText=css;ln.innerHTML=html;d.appendChild(ln);b.lines.push(ln);});TX.appendChild(d);});
+const $=id=>document.getElementById(id);
+const V=new THREE.Vector3();
+function proj(x,y,z){V.set(x,y,z).project(cam);return [(V.x*0.5+0.5)*1080,(-V.y*0.5+0.5)*1920];}
+function styleText(t){
+  for(const b of BL){const el=b.el;if(t<b.a-0.02||t>b.z+0.02){el.style.opacity=0;continue;}el.style.opacity=1;
+    b.lines.forEach((L,li)=>{let op=1,sx=1,sy=1;const la=b.a+li*(b.stg||0.12);
+      if(b.btn){const k=lin(t,b.a,b.a+0.32);sx=sy=mix(0.6,1,eback(k))*(1+0.03*Math.sin(Math.max(0,t-b.a-0.5)*6));op=lin(t,b.a,b.a+0.06);}
+      else if(t<la)op=0;else if(t<la+0.6){const p=lin(t,la,la+0.28);const e=springE(p);sy=mix(1.45,1,e);sx=mix(0.94,1,e);op=lin(p,0,0.3);}
+      if(t>b.z-0.22&&b.z<12.9){const p=lin(t,b.z-0.22,b.z);op*=1-p;sy*=mix(1,0.6,p);}
+      L.style.opacity=op.toFixed(3);L.style.transform=`scale(${sx.toFixed(4)},${sy.toFixed(4)})`;});}
+  const so=(id,a,z)=>{$(id).style.opacity=(lin(t,a,a+0.2)*(1-lin(t,z-0.22,z))).toFixed(3);};so('srcA',3.4,13.2);
+  $('pillW').style.opacity=(lin(t,0,0.15)*(1-lin(t,2.9,3.15))).toFixed(3);
+  /* étiquettes projetées sous chaque réservoir */
+  const lo=lin(t,3.3,3.6)*(1-lin(t,10.8,11.1));
+  [['labA',XS[0]],['labB',XS[1]]].forEach(([id,x])=>{const [px,py]=proj(x,0.05,1.0);const el=$(id);el.style.left=clamp(px,200,880)+'px';el.style.top=(py+30)+'px';el.style.opacity=lo.toFixed(3);
+    el.style.borderColor=t>T_V?'#46F0A8':'#FFC14D';});
+  const [ex,ey]=proj(0,Y0+(H-0.2)*level(t)*0.75,0);const e=$('eq');e.style.left=ex+'px';e.style.top=ey+'px';
+  const ek=lin(t,6.4,6.8);e.style.opacity=(ek*(1-lin(t,10.8,11.1))).toFixed(3);e.style.transform=`translate(-50%,-50%) scale(${mix(0.4,1,eback(ek)).toFixed(3)})`;
+  const g=eio(lin(t,11.2,11.8));const w=260+180*g,h=w*379/1160;const top=1830-h;const s=$('sig');s.style.width=w+'px';s.style.left=(1010-w)+'px';s.style.top=top+'px';
+}
+window.renderAt=(t)=>{camAt(t);stateScene(t);styleText(t);comp.render();};
+window.sceneReady=(async()=>{for(const f of ['IDBk','IDSb','IDBd','IDMd','IMd'])await document.fonts.load(`100px ${f}`);await document.fonts.ready;
+  for(const b of BL){b.el.style.opacity=1;for(const L of b.lines){L.style.opacity=1;L.style.transform='none';const rg=document.createRange();rg.selectNodeContents(L);const bb=rg.getBoundingClientRect();
+    if(bb.left<62||bb.right>1018)console.warn('trop large',Math.round(bb.left),Math.round(bb.right),L.textContent);}b.el.style.opacity=0;}
+  window.renderAt(0);})();
+</script></body></html>
