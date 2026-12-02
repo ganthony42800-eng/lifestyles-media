@@ -5,3 +5,6 @@ QC check_reel.py 91/100 GO (alertes maison : durée courte voulue, zone sûre). 
 Pilier : sport (le plus en retard sur les 12 derniers). Note : contre-intuitif 5 · personnel 5 · vérifiable 4 · envoyable 4 · visuel 4 = 22/25. Anti-répétition : aucun sujet « à jeun / fasted cardio » sur 3 mois (journal + légendes Windsor).
 Vérification ce run : résumé lu sur academicworks.cuny.edu/le_pubs/150 (20 jeunes femmes, 2 × 10, 4 semaines, 1 h de cardio continu 3×/semaine, déficit calorique, boisson-repas après (à jeun) ou avant (nourri), perte de poids et de gras dans les 2 groupes, aucune différence significative entre groupes). Texte intégral inaccessible (PMC reCAPTCHA) : aucun chiffre de perte affiché.
 Hooks notés : « Tu cours à jeun pour brûler plus de gras ? » 9/10 (retenu) · « Le cardio à jeun ne brûle pas plus de gras » 7/10 · « Arrête de courir le ventre vide » 6/10.
+
+
+**02/12 (lot du soir)** : incrustation corrigée suite à la relecture (#768/#777) — « même perte de gras » → « pas de différence significative de gras perdu », sous-titre du verdict « petite étude · 20 personnes · 4 semaines », signe « = » → « ≈ » ; nuance ajoutée en légende. Re-rendu 1080×1920, 13,0 s, 5,9 Mo.
